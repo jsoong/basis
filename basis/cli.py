@@ -19,6 +19,60 @@ def _not_implemented(name: str, milestone: str) -> Callable[[argparse.Namespace]
     return run
 
 
+def cmd_capture(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from basis import config
+    from basis.adapters.base import HttpxClient
+    from basis.adapters.snapshot import capture, load_seeds
+
+    path = Path(args.pairs) if args.pairs else config.SEEDS_PATH
+    if not path.exists():
+        print(f"basis capture: NEED: {path} (seed pairs with prelabels)", file=sys.stderr)
+        return 2
+    seeds = load_seeds(path)
+    client = HttpxClient()
+    try:
+        out = capture(seeds, client)
+    finally:
+        client.close()
+    import json
+
+    with (out / "manifest.json").open("r", encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    ok = 0
+    for row in manifest["pairs"]:
+        ok += bool(row["ok"])
+        tail = f"skew={row['skew_seconds']:.1f}s" if row["ok"] else row["error"]
+        print(f"  {'ok  ' if row['ok'] else 'FAIL'} {row['pair_id']}: {tail}")
+    print(f"snapshot {out.name}: {ok}/{len(manifest['pairs'])} pairs, {len(manifest['entries'])} responses -> {out}")
+    return 0 if ok else 1
+
+
+def cmd_find(args: argparse.Namespace) -> int:
+    from basis.adapters.base import HttpError, HttpxClient
+    from basis.adapters.kalshi import KalshiAdapter
+    from basis.adapters.polymarket import PolymarketAdapter
+
+    client = HttpxClient()
+    try:
+        for adapter in (KalshiAdapter(client), PolymarketAdapter(client)):
+            print(f"== {adapter.venue.value} ==")
+            try:
+                rows = adapter.search(list(args.query), limit=args.limit)
+            except HttpError as exc:
+                print(f"  (error: {exc})")
+                continue
+            if not rows:
+                print("  (no matches)")
+            for r in rows:
+                ident = r.get("id") if r["venue"] == "kalshi" else f"{r.get('id')} slug={r.get('slug')}"
+                print(f"  {ident} | {r.get('title')} | {r.get('detail')} | close={r.get('close')}")
+    finally:
+        client.close()
+    return 0
+
+
 def cmd_status(_args: argparse.Namespace) -> int:
     from basis import config
 
@@ -49,7 +103,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     c = sub.add_parser("capture", help="fetch live markets/books for seed pairs into a new snapshot")
     c.add_argument("--pairs", default=None, help="path to pairs.yaml (default: data/seeds/pairs.yaml)")
-    c.set_defaults(func=_not_implemented("capture", "M1"))
+    c.set_defaults(func=cmd_capture)
 
     c = sub.add_parser("cycle", help="run one pipeline cycle (ingest, check, price, risk, route, record)")
     c.add_argument("--snapshot", default=None, help="snapshot id under data/snapshots (replay mode)")
@@ -66,7 +120,7 @@ def build_parser() -> argparse.ArgumentParser:
     c = sub.add_parser("find", help="discover candidate markets on both venues by keyword")
     c.add_argument("query", nargs="+", help="search words")
     c.add_argument("--limit", type=int, default=10)
-    c.set_defaults(func=_not_implemented("find", "M1"))
+    c.set_defaults(func=cmd_find)
 
     c = sub.add_parser("status", help="print effective configuration (never prints secrets)")
     c.set_defaults(func=cmd_status)
