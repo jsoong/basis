@@ -1,0 +1,37 @@
+{
+ "key": "GET https://external-api.kalshi.com/trade-api/v2/series/KXFEDDECISION",
+ "url": "https://external-api.kalshi.com/trade-api/v2/series/KXFEDDECISION",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T19:39:02.810391+00:00",
+ "data": {
+  "series": {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Economics"
+   ],
+   "category": "Economics",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/FEDDECISION.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/FEDDECISION.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic_with_maker_fees",
+   "frequency": "custom",
+   "last_updated_ts": "2026-11-13T01:45:12.663437Z",
+   "settlement_sources": [
+    {
+     "name": "Federal Reserve",
+     "url": "https://www.federalreserve.gov"
+    }
+   ],
+   "tags": [
+    "Fed"
+   ],
+   "ticker": "KXFEDDECISION",
+   "title": "Fed meeting"
+  }
+ }
+}

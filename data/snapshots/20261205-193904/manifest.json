@@ -1,0 +1,305 @@
+{
+ "snapshot_id": "20261205-193904",
+ "captured_at": "2026-12-05T19:39:19.224587+00:00",
+ "synthetic": false,
+ "edited_fields": [],
+ "pairs": [
+  {
+   "pair_id": "fomc_dec26_hold",
+   "ok": true,
+   "error": null,
+   "skew_seconds": 0.213578
+  },
+  {
+   "pair_id": "fomc_dec26_cut25",
+   "ok": true,
+   "error": null,
+   "skew_seconds": 0.173828
+  },
+  {
+   "pair_id": "nba_dec06_was_nyk",
+   "ok": true,
+   "error": null,
+   "skew_seconds": 0.171883
+  },
+  {
+   "pair_id": "nba_dec06_lal_okc",
+   "ok": true,
+   "error": null,
+   "skew_seconds": 0.159419
+  },
+  {
+   "pair_id": "nyc_temp_dec06_station_trap",
+   "ok": true,
+   "error": null,
+   "skew_seconds": 0.156721
+  },
+  {
+   "pair_id": "nba_dec06_nyk_spread_subset",
+   "ok": true,
+   "error": null,
+   "skew_seconds": 0.153273
+  }
+ ],
+ "seeds": [
+  {
+   "pair_id": "fomc_dec26_hold",
+   "kalshi_ticker": "KXFEDDECISION-26DEC-H0",
+   "poly_market_id": null,
+   "poly_slug": "will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635",
+   "category": "econ",
+   "prelabel": "EQUIVALENT_NORMAL",
+   "prelabel_note": "Dec 8-9 2026 FOMC rate hold (no change) on both venues",
+   "poly_yes_outcome": "Yes",
+   "poly_fee_rate_override": null,
+   "regression_case": false
+  },
+  {
+   "pair_id": "fomc_dec26_cut25",
+   "kalshi_ticker": "KXFEDDECISION-26DEC-C25",
+   "poly_market_id": null,
+   "poly_slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808634",
+   "category": "econ",
+   "prelabel": "EQUIVALENT_NORMAL",
+   "prelabel_note": "Dec 8-9 2026 FOMC 25 bps cut on both venues",
+   "poly_yes_outcome": "Yes",
+   "poly_fee_rate_override": null,
+   "regression_case": false
+  },
+  {
+   "pair_id": "nba_dec06_was_nyk",
+   "kalshi_ticker": "KXNBAGAME-26DEC06WASNYK-NYK",
+   "poly_market_id": null,
+   "poly_slug": "nba-was-nyk-2026-12-06",
+   "category": "sports",
+   "prelabel": "EQUIVALENT_NORMAL",
+   "prelabel_note": "Knicks win vs Wizards on Dec 6 2026 (both include OT, official box score)",
+   "poly_yes_outcome": "Knicks",
+   "poly_fee_rate_override": null,
+   "regression_case": false
+  },
+  {
+   "pair_id": "nba_dec06_lal_okc",
+   "kalshi_ticker": "KXNBAGAME-26DEC06LALOKC-OKC",
+   "poly_market_id": null,
+   "poly_slug": "nba-lal-okc-2026-12-06",
+   "category": "sports",
+   "prelabel": "EQUIVALENT_NORMAL",
+   "prelabel_note": "Thunder win vs Lakers on Dec 6 2026 (both include OT, official box score)",
+   "poly_yes_outcome": "Thunder",
+   "poly_fee_rate_override": null,
+   "regression_case": false
+  },
+  {
+   "pair_id": "nyc_temp_dec06_station_trap",
+   "kalshi_ticker": "KXHIGHNY-26DEC06-B54.5",
+   "poly_market_id": null,
+   "poly_slug": "highest-temperature-in-nyc-on-december-6-2026-54-55f",
+   "category": "weather",
+   "prelabel": "INCOMPARABLE",
+   "prelabel_note": "Same 54-55F NYC high temp bucket on Dec 6, but Kalshi uses Central Park NWS while Polymarket V2 uses LaGuardia Airport",
+   "poly_yes_outcome": "Yes",
+   "poly_fee_rate_override": null,
+   "regression_case": false
+  },
+  {
+   "pair_id": "nba_dec06_nyk_spread_subset",
+   "kalshi_ticker": "KXNBAGAME-26DEC06WASNYK-NYK",
+   "poly_market_id": null,
+   "poly_slug": "nba-was-nyk-2026-12-06-spread-home-11pt5",
+   "category": "sports",
+   "prelabel": "SUBSET_B_IN_A",
+   "prelabel_note": "Polymarket Knicks -11.5 (win by >=12) strictly implies Kalshi Knicks win (B subset of A)",
+   "poly_yes_outcome": "Knicks",
+   "poly_fee_rate_override": null,
+   "regression_case": false
+  }
+ ],
+ "entries": [
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXFEDDECISION-26DEC-H0",
+   "file": "raw/000_external_api_kalshi_com_trade_api_v2_markets_KXFEDDECISION_26DEC_H0.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/events/KXFEDDECISION-26DEC",
+   "file": "raw/001_external_api_kalshi_com_trade_api_v2_events_KXFEDDECISION_26DEC.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/series/KXFEDDECISION",
+   "file": "raw/002_external_api_kalshi_com_trade_api_v2_series_KXFEDDECISION.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://gamma-api.polymarket.com/markets/slug/will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635",
+   "file": "raw/003_gamma_api_polymarket_com_markets_slug_will_there_be_no_change_in_fed_interest_ra.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXFEDDECISION-26DEC-H0/orderbook",
+   "file": "raw/004_external_api_kalshi_com_trade_api_v2_markets_KXFEDDECISION_26DEC_H0_orderbook.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "file": "raw/005_clob_polymarket_com_book_token_id_4286572874250686038676855688882110126663013911.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "file": "raw/006_clob_polymarket_com_book_token_id_8077351031134730167836761678618167504307708651.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXFEDDECISION-26DEC-C25",
+   "file": "raw/007_external_api_kalshi_com_trade_api_v2_markets_KXFEDDECISION_26DEC_C25.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://gamma-api.polymarket.com/markets/slug/will-the-fed-decrease-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808634",
+   "file": "raw/008_gamma_api_polymarket_com_markets_slug_will_the_fed_decrease_interest_rates_by_25.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXFEDDECISION-26DEC-C25/orderbook",
+   "file": "raw/009_external_api_kalshi_com_trade_api_v2_markets_KXFEDDECISION_26DEC_C25_orderbook.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=77367448845023382525249480243608609306658725883285195065573683809293972009019",
+   "file": "raw/010_clob_polymarket_com_book_token_id_7736744884502338252524948024360860930665872588.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=23677896678650147625251750117853328843601853501710889530409633595389256242910",
+   "file": "raw/011_clob_polymarket_com_book_token_id_2367789667865014762525175011785332884360185350.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXNBAGAME-26DEC06WASNYK-NYK",
+   "file": "raw/012_external_api_kalshi_com_trade_api_v2_markets_KXNBAGAME_26DEC06WASNYK_NYK.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/events/KXNBAGAME-26DEC06WASNYK",
+   "file": "raw/013_external_api_kalshi_com_trade_api_v2_events_KXNBAGAME_26DEC06WASNYK.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/series/KXNBAGAME",
+   "file": "raw/014_external_api_kalshi_com_trade_api_v2_series_KXNBAGAME.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://gamma-api.polymarket.com/markets/slug/nba-was-nyk-2026-12-06",
+   "file": "raw/015_gamma_api_polymarket_com_markets_slug_nba_was_nyk_2026_12_06.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXNBAGAME-26DEC06WASNYK-NYK/orderbook",
+   "file": "raw/016_external_api_kalshi_com_trade_api_v2_markets_KXNBAGAME_26DEC06WASNYK_NYK_orderbo.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=50073032342722601971284378803307964874167941482779170088507167456857404694135",
+   "file": "raw/017_clob_polymarket_com_book_token_id_5007303234272260197128437880330796487416794148.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=115774673888609701986070002638726112774936996296817290503071067953876099511752",
+   "file": "raw/018_clob_polymarket_com_book_token_id_1157746738886097019860700026387261127749369962.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXNBAGAME-26DEC06LALOKC-OKC",
+   "file": "raw/019_external_api_kalshi_com_trade_api_v2_markets_KXNBAGAME_26DEC06LALOKC_OKC.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/events/KXNBAGAME-26DEC06LALOKC",
+   "file": "raw/020_external_api_kalshi_com_trade_api_v2_events_KXNBAGAME_26DEC06LALOKC.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://gamma-api.polymarket.com/markets/slug/nba-lal-okc-2026-12-06",
+   "file": "raw/021_gamma_api_polymarket_com_markets_slug_nba_lal_okc_2026_12_06.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXNBAGAME-26DEC06LALOKC-OKC/orderbook",
+   "file": "raw/022_external_api_kalshi_com_trade_api_v2_markets_KXNBAGAME_26DEC06LALOKC_OKC_orderbo.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=100160450578681749041538774422853724394747542129208878773562160257114717644129",
+   "file": "raw/023_clob_polymarket_com_book_token_id_1001604505786817490415387744228537243947475421.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=24996345117088448619292937230162757807185594830455055573802112500926088544771",
+   "file": "raw/024_clob_polymarket_com_book_token_id_2499634511708844861929293723016275780718559483.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXHIGHNY-26DEC06-B54.5",
+   "file": "raw/025_external_api_kalshi_com_trade_api_v2_markets_KXHIGHNY_26DEC06_B54_5.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/events/KXHIGHNY-26DEC06",
+   "file": "raw/026_external_api_kalshi_com_trade_api_v2_events_KXHIGHNY_26DEC06.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/series/KXHIGHNY",
+   "file": "raw/027_external_api_kalshi_com_trade_api_v2_series_KXHIGHNY.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://gamma-api.polymarket.com/markets/slug/highest-temperature-in-nyc-on-december-6-2026-54-55f",
+   "file": "raw/028_gamma_api_polymarket_com_markets_slug_highest_temperature_in_nyc_on_december_6_2.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXHIGHNY-26DEC06-B54.5/orderbook",
+   "file": "raw/029_external_api_kalshi_com_trade_api_v2_markets_KXHIGHNY_26DEC06_B54_5_orderbook.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=1107021362403556673415597066236185630155057132700118120059922094510890288384",
+   "file": "raw/030_clob_polymarket_com_book_token_id_1107021362403556673415597066236185630155057132.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=1107021362403556673415597066236185630155057132700118120059922094510890288385",
+   "file": "raw/031_clob_polymarket_com_book_token_id_1107021362403556673415597066236185630155057132.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXNBAGAME-26DEC06WASNYK-NYK",
+   "file": "raw/032_external_api_kalshi_com_trade_api_v2_markets_KXNBAGAME_26DEC06WASNYK_NYK.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://gamma-api.polymarket.com/markets/slug/nba-was-nyk-2026-12-06-spread-home-11pt5",
+   "file": "raw/033_gamma_api_polymarket_com_markets_slug_nba_was_nyk_2026_12_06_spread_home_11pt5.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXNBAGAME-26DEC06WASNYK-NYK/orderbook",
+   "file": "raw/034_external_api_kalshi_com_trade_api_v2_markets_KXNBAGAME_26DEC06WASNYK_NYK_orderbo.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=20333320358931419933491626149024729636730198857067941919246006856963687059237",
+   "file": "raw/035_clob_polymarket_com_book_token_id_2033332035893141993349162614902472963673019885.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=53315223304070751901558410301272334338888510170036197079720039523438259996897",
+   "file": "raw/036_clob_polymarket_com_book_token_id_5331522330407075190155841030127233433888851017.json",
+   "status": 200
+  }
+ ]
+}
