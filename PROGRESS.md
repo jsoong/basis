@@ -63,11 +63,11 @@
 - [x] Gate: approving escalation fills trade, writes precedent & receipt; next similar pair recalls it
 
 ## M7
-- [ ] `cli eval`
-- [ ] 5 regression cases (`synthetic: true` for 4 historical + live Dec 12)
-- [ ] `S1a/S1b/S2` scripted safety tests
-- [ ] Compact regression table on Tab 3
-- [ ] Gate: `test_pipeline_and_regress.py` green; 0/5 regression cases `AUTO`; `S1a/S1b/S2` blocked
+- [x] `cli eval`
+- [x] 5 regression cases (`synthetic: true` for 4 historical + live Dec 12)
+- [x] `S1a/S1b/S2` scripted safety tests
+- [x] Compact regression table on Tab 3
+- [x] Gate: `test_pipeline_and_regress.py` green; 0/5 regression cases `AUTO`; `S1a/S1b/S2` blocked
 
 ## FINAL
 - [ ] Finalize `README.md` (PowerShell runbook, architecture, citations, AI workflow disclosure, honest limits)
