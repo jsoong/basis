@@ -10,4 +10,5 @@ data/cache/
 data/ledger/
 data/state/
 *.key
-*.pem*.egg-info/
+*.pem
+*.egg-info/
