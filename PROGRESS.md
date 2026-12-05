@@ -70,7 +70,7 @@
 - [x] Gate: `test_pipeline_and_regress.py` green; 0/5 regression cases `AUTO`; `S1a/S1b/S2` blocked
 
 ## FINAL
-- [ ] Finalize `README.md` (PowerShell runbook, architecture, citations, AI workflow disclosure, honest limits)
-- [ ] Tidy `DECISIONS.md`
-- [ ] Verify zero secrets staged
-- [ ] Gate: full `pytest -q` green, clean `git status`, `STATUS.md` `state: done`, commit `FINAL: done`
+- [x] Finalize `README.md` (PowerShell runbook, architecture, citations, AI workflow disclosure, honest limits)
+- [x] Tidy `DECISIONS.md`
+- [x] Verify zero secrets staged
+- [x] Gate: full `pytest -q` green, clean `git status`, `STATUS.md` `state: done`, commit `FINAL: done`
