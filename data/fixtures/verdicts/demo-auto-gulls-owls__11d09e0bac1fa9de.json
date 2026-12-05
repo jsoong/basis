@@ -1,0 +1,56 @@
+{
+  "key": "11d09e0bac1fa9de0b32f2334a1ad1101538d1ee0786458f7e9bac36da01eaa8",
+  "pair_id": "demo-auto-gulls-owls",
+  "rules_sha256_a": "41ccecf05ffc44fb1211f639f00d82d5571772ffc226a152676791cf6eb006ff",
+  "rules_sha256_b": "3f5e8e9c7ce619ab29e9e0c264be95b030c8d1400ab35e3271f8139facb3cbb2",
+  "model": "mock-llm",
+  "prompt_version": "v1",
+  "synthetic": true,
+  "llm_output_sha256": "310253cb329d96ad38b1f90e4f8c63ea7dc06d301743c090c8fafa0be38d945b",
+  "cached_at": "2026-12-05T18:49:50.526306+00:00",
+  "decision": null,
+  "output": {
+    "findings": [
+      {
+        "dimension": "event_definition",
+        "relation": "SAME",
+        "quote_a": "If the Harbor City Gulls win the Harbor City Gulls vs Ridgeview Owls professional basketball game",
+        "quote_b": "if the Harbor City Gulls win, the market will resolve to",
+        "explanation": "Both pay on a Gulls win."
+      },
+      {
+        "dimension": "resolution_source",
+        "relation": "SAME",
+        "quote_a": "Outcomes are verified using the official league box score.",
+        "quote_b": "source is the official league box score.",
+        "explanation": "Both use the official league box score."
+      },
+      {
+        "dimension": "cutoff_time",
+        "relation": "SAME",
+        "quote_a": "originally scheduled for Dec 5, 2026",
+        "quote_b": "scheduled for December 5, 2026",
+        "explanation": "Same scheduled game."
+      }
+    ],
+    "tier2": [
+      {
+        "topic": "postponement_cancellation",
+        "differs": true,
+        "severity": "medium",
+        "quote_a": "the market resolves to a fair value determined by the Exchange",
+        "quote_b": "this market will resolve 50-50",
+        "summary": "On cancellation Kalshi pays an Exchange-determined fair value; Polymarket resolves 50-50."
+      },
+      {
+        "topic": "oracle_dispute_governance",
+        "differs": true,
+        "severity": "low",
+        "quote_a": null,
+        "quote_b": null,
+        "summary": "Exchange determination vs. oracle dispute process; neither text quotes it."
+      }
+    ],
+    "injection_suspected": false
+  }
+}

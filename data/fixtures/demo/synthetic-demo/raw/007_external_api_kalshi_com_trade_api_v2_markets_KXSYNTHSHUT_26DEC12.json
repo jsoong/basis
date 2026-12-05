@@ -1,0 +1,20 @@
+{
+ "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUT-26DEC12",
+ "url": "https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUT-26DEC12",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "market": {
+   "ticker": "KXSYNTHSHUT-26DEC12",
+   "event_ticker": "KXSYNTHSHUT-26",
+   "title": "Will the Harbor City government shutdown end by Dec 12, 2026?",
+   "yes_sub_title": "Shutdown ends",
+   "rules_primary": "If the Harbor City municipal government shutdown has ended, as shown on the Harbor City Office of Personnel operating status page at 10:00 AM ET on Dec 12, 2026, then the market resolves to Yes.",
+   "rules_secondary": "Only the status shown on the operating status page at the snapshot time is considered. Announcements, votes or signed bills that are not yet reflected on the page do not count.",
+   "status": "active",
+   "close_time": "2026-12-05T23:00:00Z",
+   "expected_expiration_time": "2026-12-06T02:00:00Z"
+  }
+ }
+}

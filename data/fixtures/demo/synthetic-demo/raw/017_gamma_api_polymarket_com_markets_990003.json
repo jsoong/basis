@@ -1,0 +1,34 @@
+{
+ "key": "GET https://gamma-api.polymarket.com/markets/990003",
+ "url": "https://gamma-api.polymarket.com/markets/990003",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "id": "990003",
+  "conditionId": "0xsynthetic990003",
+  "slug": "synthetic-gulls-win",
+  "question": "Will the Gulls beat the Owls?",
+  "description": "In the upcoming game, scheduled for December 5, 2026: if the Harbor City Gulls win by any margin, the market will resolve to \"Yes\". Otherwise, the market will resolve to \"No\". The resolution source is the official league box score.",
+  "resolutionSource": "",
+  "endDate": "2026-12-05T20:00:00Z",
+  "version": "v1",
+  "outcomes": "[\"Yes\", \"No\"]",
+  "clobTokenIds": "[\"9900031\", \"9900032\"]",
+  "active": true,
+  "closed": false,
+  "feesEnabled": true,
+  "feeSchedule": {
+   "rate": 0.05,
+   "exponent": 1
+  },
+  "orderMinSize": 5,
+  "orderPriceMinTickSize": 0.01,
+  "events": [
+   {
+    "id": 990003,
+    "slug": "synthetic-gulls-win"
+   }
+  ]
+ }
+}

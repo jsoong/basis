@@ -1,0 +1,48 @@
+{
+  "key": "de142cb284796b3f04e4139ea694b3134bd1b0cfdfc5d0dcea24a5f304be2e74",
+  "pair_id": "demo-trap-harbor-shutdown",
+  "rules_sha256_a": "077b970c1a3423e492bea10b95916b29295ccf3d02f10791b777e2c24e7cad94",
+  "rules_sha256_b": "95a81cc31c04a1828645aa5c79df83b433e809f557e2afd93644f595b9de13e1",
+  "model": "mock-llm",
+  "prompt_version": "v1",
+  "synthetic": true,
+  "llm_output_sha256": "99b14f57559e16517ff0cd0b16ac4b6863e7e1fb92354beedd8302ffed57ba75",
+  "cached_at": "2026-12-05T18:49:50.536392+00:00",
+  "decision": null,
+  "output": {
+    "findings": [
+      {
+        "dimension": "event_definition",
+        "relation": "DIFFERENT",
+        "quote_a": "Announcements, votes or signed bills that are not yet reflected on the page do not count.",
+        "quote_b": "if an official announcement that the Harbor City municipal government shutdown has ended is made",
+        "explanation": "Kalshi pays on a status-page snapshot; Polymarket pays on an announcement."
+      },
+      {
+        "dimension": "resolution_source",
+        "relation": "DIFFERENT",
+        "quote_a": "as shown on the Harbor City Office of Personnel operating status page",
+        "quote_b": "The resolution source will be a consensus of credible reporting.",
+        "explanation": "One named status page vs. a consensus of reporting."
+      },
+      {
+        "dimension": "cutoff_time",
+        "relation": "DIFFERENT",
+        "quote_a": "at 10:00 AM ET on Dec 12, 2026",
+        "quote_b": "by 11:59 PM ET on December 12, 2026",
+        "explanation": "The cutoffs are almost 14 hours apart."
+      }
+    ],
+    "tier2": [
+      {
+        "topic": "oracle_dispute_governance",
+        "differs": true,
+        "severity": "high",
+        "quote_a": null,
+        "quote_b": null,
+        "summary": "Different resolvers; an afternoon announcement settles the legs opposite ways."
+      }
+    ],
+    "injection_suspected": false
+  }
+}

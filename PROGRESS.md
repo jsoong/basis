@@ -51,10 +51,10 @@
 - [x] Gate: `test_router.py`, `test_receipts.py` green; `cli cycle` writes verified chain
 
 ## M5
-- [ ] `app/Home.py` single master-detail dashboard, 3 tabs, banners
-- [ ] §16: `Decision-1 Calibrated Equiv Prob` badge in Workspace + Review Queue tabs
-- [ ] Guaranteed AUTO replay path (`synthetic: true` if live spreads negative)
-- [ ] Gate (CORE CHECKPOINT): headless Streamlit smoke check passes; Beats 1 & 2 work
+- [x] `app/Home.py` single master-detail dashboard, 3 tabs, banners
+- [x] §16: `Decision-1 Calibrated Equiv Prob` badge in Workspace + Review Queue tabs
+- [x] Guaranteed AUTO replay path (`synthetic: true` if live spreads negative)
+- [x] Gate (CORE CHECKPOINT): headless Streamlit smoke check passes; Beats 1 & 2 work
 
 ## M6
 - [ ] `review/queue.py` (review actions, dim-by-dim `AMBIGUOUS` resolution)

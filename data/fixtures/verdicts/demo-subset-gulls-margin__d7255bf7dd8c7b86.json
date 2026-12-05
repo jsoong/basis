@@ -1,0 +1,48 @@
+{
+  "key": "d7255bf7dd8c7b862f3b32fee8c89b99efd88d91d2c5972081dceac73619eb5e",
+  "pair_id": "demo-subset-gulls-margin",
+  "rules_sha256_a": "6fefb790d8002c874e1e59758c7ab41f0c8af981787ccf5b6009ebb6fc376043",
+  "rules_sha256_b": "5e05b502fe71f7121ce4a1473532f5f28b62227aaf0034c8ae400d0196a1fc77",
+  "model": "mock-llm",
+  "prompt_version": "v1",
+  "synthetic": true,
+  "llm_output_sha256": "179d8211d06bad6a34f0d36bd82fbfdb8e27a79ad0e17e9a2462593fd304d614",
+  "cached_at": "2026-12-05T18:49:50.536392+00:00",
+  "decision": null,
+  "output": {
+    "findings": [
+      {
+        "dimension": "event_definition",
+        "relation": "A_NARROWER",
+        "quote_a": "by more than 10 points, then the market resolves to Yes",
+        "quote_b": "if the Harbor City Gulls win by any margin",
+        "explanation": "Kalshi needs a 10+ point win; Polymarket pays on any win, so Kalshi Yes implies Polymarket Yes."
+      },
+      {
+        "dimension": "resolution_source",
+        "relation": "SAME",
+        "quote_a": "Outcomes are verified using the official league box score.",
+        "quote_b": "source is the official league box score.",
+        "explanation": "Both use the official league box score."
+      },
+      {
+        "dimension": "cutoff_time",
+        "relation": "SAME",
+        "quote_a": "originally scheduled for Dec 5, 2026",
+        "quote_b": "scheduled for December 5, 2026",
+        "explanation": "Same scheduled game."
+      }
+    ],
+    "tier2": [
+      {
+        "topic": "postponement_cancellation",
+        "differs": false,
+        "severity": "low",
+        "quote_a": null,
+        "quote_b": null,
+        "summary": "Neither text addresses postponement."
+      }
+    ],
+    "injection_suspected": false
+  }
+}
