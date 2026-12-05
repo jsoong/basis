@@ -30,13 +30,13 @@
 - [x] Gate: `pytest tests/test_golden_math.py -q` 100% green, expected values unchanged
 
 ## M3
-- [ ] `rules/canonical.py` (canonical text, SHA-256, hybrid settlement-source pre-check)
-- [ ] `rules/injection.py`
-- [ ] `rules/prompt.py` + `rules/llm.py` (`gemini-3.8-flash`, rubric, 1x repair, tracked verdict cache, MockLLM)
-- [ ] `rules/quote_gate.py`
-- [ ] `rules/labels.py`
-- [ ] `rules/checker.py`
-- [ ] Gate: `test_quote_gate.py` & `test_labels.py` green; 1 live or cached pair verified
+- [x] `rules/canonical.py` (canonical text, SHA-256, hybrid settlement-source pre-check)
+- [x] `rules/injection.py`
+- [x] `rules/prompt.py` + `rules/llm.py` (`gemini-3.8-flash`, rubric, 1x repair, tracked verdict cache, MockLLM)
+- [x] `rules/quote_gate.py`
+- [x] `rules/labels.py`
+- [x] `rules/checker.py`
+- [x] Gate: `test_quote_gate.py` & `test_labels.py` green; 1 live or cached pair verified
 
 ## M4
 - [ ] `risk/caps.py`

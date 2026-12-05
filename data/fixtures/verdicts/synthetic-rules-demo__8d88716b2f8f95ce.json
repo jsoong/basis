@@ -1,0 +1,55 @@
+{
+  "key": "8d88716b2f8f95ce9a439501300a60f34b70888d5ac8aa8786b101888c3b3ebb",
+  "pair_id": "synthetic-rules-demo",
+  "rules_sha256_a": "ff4bc6ab1979a188fbb9dbf55a7eb8a9c386e7dc78dc7099de202c9a2669ae05",
+  "rules_sha256_b": "14ffa2108a180c0c51d1ead8bd24c5be4266c0233791a956b785a57c08efeab2",
+  "model": "mock-llm",
+  "prompt_version": "v1",
+  "synthetic": true,
+  "llm_output_sha256": "e2a67225977db85012bf7ca009e6823e581d2e9aabd47b0290f45a00ed657149",
+  "cached_at": "2026-12-05T18:34:27.329703+00:00",
+  "output": {
+    "findings": [
+      {
+        "dimension": "event_definition",
+        "relation": "SAME",
+        "quote_a": "If the Harbor City Gulls win the Harbor City Gulls vs Ridgeview Owls professional basketball game",
+        "quote_b": "if the Harbor City Gulls win, the market will resolve to",
+        "explanation": "Same winner condition."
+      },
+      {
+        "dimension": "resolution_source",
+        "relation": "SAME",
+        "quote_a": "Outcomes are verified using the official league box score.",
+        "quote_b": "The resolution source is the official league box score.",
+        "explanation": "Both use the league box score."
+      },
+      {
+        "dimension": "cutoff_time",
+        "relation": "SAME",
+        "quote_a": "originally scheduled for Dec 5, 2026",
+        "quote_b": "scheduled for December 5, 2026",
+        "explanation": "Same scheduled game."
+      }
+    ],
+    "tier2": [
+      {
+        "topic": "postponement_cancellation",
+        "differs": true,
+        "severity": "medium",
+        "quote_a": "the market resolves to a fair value determined by the Exchange",
+        "quote_b": "this market will resolve 50-50",
+        "summary": "Fair value vs 50-50 on cancellation."
+      },
+      {
+        "topic": "oracle_dispute_governance",
+        "differs": true,
+        "severity": "medium",
+        "quote_a": null,
+        "quote_b": null,
+        "summary": "Exchange governance vs optimistic oracle; not quoted in either text."
+      }
+    ],
+    "injection_suspected": false
+  }
+}
