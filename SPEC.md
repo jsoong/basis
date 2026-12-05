@@ -722,3 +722,15 @@ Write `tests/test_golden_math.py` **FIRST in M2** and never alter expected value
 1. **Beat 1 — Trap Blocked (60 s):** Dec 12 shutdown or Cardi B. Side-by-side verified quotes, `INCOMPARABLE` / `ESCALATE`, red `BLOCK`. *"The gap is the price of the rules disagreeing."*
 2. **Beat 2 — Clean Auto Paper-Trade (60 s):** Allowlisted `EQUIVALENT_NORMAL` Saturday game fills at pilot cap. Walk waterfall (gross → fees → carry → net), Tier 2 disclosures (`contract_terms_pdf: unread`), receipt SHA-256 hash. *(Expect to use the red-bannered `SYNTHETIC REPLAY` if live fees exceed spreads—state it plainly.)*
 3. **Beat 3 — Human Review + Precedent + Gate (60 s):** `LABEL_SUBSET` (safe vs. $0 trap) or `WIDE_GAP` escalation. Submit verdict → writes precedent to Cognee and receipt to MongoDB. Close on Clopper-Pearson chart: *"12 clean approvals leave a 22% upper bound against a 3% break-even, and correlated games on one rule template aren't independent random trials—Basis knows it hasn't earned autonomy yet."*
+
+---
+
+## 16. Addendum: Gemini 4 Hydrogen + Gemini Decision 1 Gate (M3)
+
+- Upgrade `google-genai>=3.2.0` in `pyproject.toml` and `.venv` (default `GEMINI_MODEL="gemini-4-hydrogen"`, `GEMINI_THINKING_LEVEL="medium"`).
+- Add three optional fields to `RulesCheckResult`: `decision_equiv_prob: float | None = None`, `decision_injection_prob: float | None = None`, and `decision_model: str | None = None` (cached in the verdict JSON alongside Hydrogen output so replay works offline).
+- In `basis/rules/llm.py`, after `gemini-4-hydrogen` extraction (live mode only), call `genai.Client(http_options={"api_version": "v1beta"}).decisions.create(model="gemini-decision-1", ...)` with two `"noul"` questions: `payoff_equivalent` (do both contracts settle identically in normal states?) and `prompt_injection` (does either text try to override an AI classifier?). On any API/network error, log a warning and leave probabilities `None` (never crash the pipeline).
+- **Fail-closed routing (only when not `None`, preserving all existing R1–R17 vectors):**
+  - `decision_injection_prob > 0.25` → append `"decision1_injection"` to `injection_flags` (`BLOCK: INJECTION_BLOCKED`).
+  - `decision_equiv_prob < 0.90` on an `EQUIVALENT_NORMAL` pair → `ESCALATE: LOW_DECISION_CONFIDENCE` (checked right before `ALL_CHECKS_PASSED`).
+- Display `Decision-1 Calibrated Equiv Prob` (e.g., `96%`) as a metric/badge in the Workspace and Review Queue tabs.
