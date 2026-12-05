@@ -282,13 +282,67 @@ def test_cognee_adapter_call_shape_and_id_matching(tmp_path, monkeypatch):
     assert len(store.find("precedents")) == 2  # typed rows are always in the store
 
 
-def test_cognee_cloud_uses_serve(tmp_path, monkeypatch):
+def test_cognee_local_adapter_with_cloud_creds_uses_serve(tmp_path, monkeypatch):
     calls = fake_cognee(monkeypatch)
     settings = offline_settings(cognee_enabled=True, cognee_service_url="https://c.test", cognee_api_key="ck")
-    memory = prec.PrecedentMemory(JsonlStore(tmp_path), settings)
+    memory = prec.PrecedentMemory(JsonlStore(tmp_path), cognee=prec.CogneeMemory(settings))
     memory.remember(P("P-1", "Gulls win"))
     memory.remember(P("P-2", "Gulls lose"))
     assert calls["serve"] == [{"url": "https://c.test", "api_key": "ck"}]  # once
+
+
+def test_cognee_cloud_http_adapter_needs_no_cognee_package(tmp_path, monkeypatch):
+    import json
+
+    import httpx
+
+    monkeypatch.setitem(sys.modules, "cognee", None)  # the wheel is not installed
+    seen, fail = [], {"on": False}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        if fail["on"]:
+            return httpx.Response(500, json={"error": "boom"})
+        if request.url.path == "/api/v1/search":
+            return httpx.Response(200, json=[{"text": "[PRECEDENT_ID:P-2] fed"}, {"text": "[PRECEDENT_ID:P-1] gulls"}])
+        return httpx.Response(200, json={"status": "ok"})
+
+    settings = offline_settings(cognee_enabled=True, cognee_service_url="https://c.test/api/", cognee_api_key="ck")
+    auto = prec.PrecedentMemory(JsonlStore(tmp_path / "auto"), settings)
+    assert isinstance(auto.cognee, prec.CogneeCloudMemory) and auto.cognee.base_url == "https://c.test"
+    assert auto.cognee.timeout_s == 15.0
+
+    store = JsonlStore(tmp_path)
+    cloud = prec.CogneeCloudMemory(settings, client=httpx.Client(transport=httpx.MockTransport(handler)))
+    memory = prec.PrecedentMemory(store, cognee=cloud)
+    assert memory.remember(P("P-1", "Gulls win")) == "Local+Cognee"
+    assert memory.remember(P("P-2", "Fed cuts")) == "Local+Cognee"
+    add, cognify = seen[0], seen[1]
+    assert [r.url.path for r in seen] == ["/api/v1/add", "/api/v1/cognify"] * 2
+    assert all(r.method == "POST" and r.headers["X-Api-Key"] == "ck" for r in seen)
+    assert add.headers["content-type"].startswith("multipart/form-data")
+    body = add.content.decode("utf-8")
+    assert 'name="datasetName"' in body and "basis_precedents" in body
+    assert 'name="data"' in body and "[PRECEDENT_ID:P-1] " in body
+    assert json.loads(cognify.content)["datasets"] == ["basis_precedents"]
+
+    got = memory.recall("gulls")
+    assert got.backend == "Cognee" and [p.precedent_id for p in got.precedents] == ["P-2", "P-1"]
+    assert seen[-1].url.path == "/api/v1/search"
+    assert json.loads(seen[-1].content) == {
+        "searchType": "CHUNKS", "datasets": ["basis_precedents"], "query": "gulls", "topK": 3}
+
+    fail["on"] = True  # HTTP error -> silent local Jaccard fallback, typed row still stored
+    assert memory.remember(P("P-3", "Gulls win by ten")) == "Local"
+    got = memory.recall("Gulls win by ten")
+    assert got.backend == "Local" and got.precedents[0].precedent_id == "P-3"
+
+    def refuse(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectTimeout("slow", request=request)
+
+    down = prec.PrecedentMemory(store, cognee=prec.CogneeCloudMemory(
+        settings, client=httpx.Client(transport=httpx.MockTransport(refuse))))
+    assert down.recall("Gulls win by ten").backend == "Local"
 
 
 def test_cognee_error_timeout_or_absence_falls_back_to_local(tmp_path, monkeypatch):

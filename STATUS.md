@@ -1,7 +1,7 @@
 state: done
 milestone: FINAL
-task: FINAL complete
-tests: 213 passed, 0 failed
-last_commit: 7560ea9 FINAL: README runbook + architecture + disclosure + honest limits, tidy DECISIONS
-updated: 2026-12-05T14:06-05:00
-note: NEED: data/seeds/pairs.yaml (prelabels) + AUTO_SERIES_ALLOWLIST + GEMINI_API_KEY in .env (set GEMINI_MODEL=gemini-4-hydrogen there; .env.example still says 3.8-flash), then `python -m basis.cli capture`. Build is done but everything shown is SYNTHETIC: demo beats, all 5 regression cases (incl. the "live" Dec 12 pair: paraphrased, scripted verdicts) and S1a/S1b/S2. `cli regress`: 0/5 AUTO, 8/8 held. No live Gemini/Decision-1/MongoDB/Cognee call has ever run. README References cite the two arXiv ids unverified; review the AI-workflow disclosure before submitting. Not pushed (agent never pushes). `Text Document.txt` left untracked.
+task: post-FINAL live wiring (human request): live Gemini verdicts + Cognee Cloud HTTP
+tests: , 0 failed
+last_commit: POST: live-llm replay + 300s Gemini timeout, 6 live verdict fixtures, Cognee Cloud httpx adapter
+updated: 2026-12-05T20:09-05:00
+note: Snapshot 20261205-193904: all 6 pairs checked live by gemini-4-hydrogen + gemini-decision-1 (no LLM_ERROR), verdicts tracked in data/fixtures/verdicts so replay is offline. Routes: 6 BLOCK (5 LABEL_INCOMPARABLE, 1 SUBSET with no edge). Use `cycle --snapshot <id> --live-llm` for new snapshots. Cognee Cloud HTTP adapter: search verified live (404 dataset not found until first remember); add/cognify only mock-tested; COGNEE_ENABLED is still false in .env. Not pushed.

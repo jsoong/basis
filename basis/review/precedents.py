@@ -1,4 +1,5 @@
-"""Precedent memory (SPEC §11): always-on local Jaccard recall + optional Cognee v1 adapter.
+"""Precedent memory (SPEC §11): always-on local Jaccard recall + optional Cognee adapter (Cognee
+Cloud over plain HTTP when a service URL + API key are set, else the local `cognee` package).
 
 The typed `Precedent` rows in the `precedents` collection are the source of truth. Cognee, when
 enabled, only ranks them: stored text is prefixed `[PRECEDENT_ID:<id>]` and recalled chunks are
@@ -12,6 +13,7 @@ import logging
 import os
 import re
 import threading
+import time
 from dataclasses import dataclass, field
 
 from basis import config
@@ -171,6 +173,60 @@ class CogneeMemory:
         return ids_from_chunks(run_with_timeout(go, self.timeout_s))
 
 
+class CogneeCloudMemory:
+    """Cognee Cloud over its HTTP API with `httpx`; needs no local `cognee` package.
+
+    remember = `POST /api/v1/add` (multipart) + `POST /api/v1/cognify`; recall =
+    `POST /api/v1/search` (CHUNKS). Each call has one overall `timeout_s` budget and raises on any
+    transport / HTTP error, which `PrecedentMemory` turns into the local Jaccard fallback.
+    """
+
+    def __init__(self, settings, timeout_s: float = config.COGNEE_TIMEOUT_S, client=None):
+        url = (getattr(settings, "cognee_service_url", "") or "").strip().rstrip("/")
+        for suffix in ("/api/v1", "/api"):
+            if url.endswith(suffix):
+                url = url[: -len(suffix)]
+        self.base_url = url
+        self.api_key = getattr(settings, "cognee_api_key", "") or ""
+        self.timeout_s = timeout_s
+        self._client = client  # injectable httpx.Client (tests)
+
+    def _post(self, path: str, deadline: float, **kwargs):
+        import httpx
+
+        left = deadline - time.monotonic()
+        if left <= 0:
+            raise TimeoutError(f"cognee call exceeded {self.timeout_s:g}s")
+        client = self._client or httpx
+        resp = client.post(
+            f"{self.base_url}/api/v1/{path}", headers={"X-Api-Key": self.api_key}, timeout=left, **kwargs
+        )
+        resp.raise_for_status()
+        return resp
+
+    def remember(self, precedent: Precedent) -> None:
+        deadline = time.monotonic() + self.timeout_s
+        name = "".join(c if c.isalnum() or c in "-_" else "_" for c in precedent.precedent_id) + ".txt"
+        body = precedent_text(precedent).encode("utf-8")
+        self._post("add", deadline, data={"datasetName": DATASET}, files=[("data", (name, body, "text/plain"))])
+        self._post("cognify", deadline, json={"datasets": [DATASET], "runInBackground": True})
+
+    def recall_ids(self, query: str, top_k: int = TOP_K) -> list[str]:
+        deadline = time.monotonic() + self.timeout_s
+        resp = self._post(
+            "search", deadline,
+            json={"searchType": "CHUNKS", "datasets": [DATASET], "query": query, "topK": top_k},
+        )
+        return ids_from_chunks(resp.json())
+
+
+def make_cognee(settings):
+    """Cloud HTTP adapter when both COGNEE_SERVICE_URL and COGNEE_API_KEY are set, else local."""
+    if getattr(settings, "cognee_service_url", "") and getattr(settings, "cognee_api_key", ""):
+        return CogneeCloudMemory(settings)
+    return CogneeMemory(settings)
+
+
 # --- facade -----------------------------------------------------------------------------------
 @dataclass
 class Recall:
@@ -182,11 +238,11 @@ class Recall:
 class PrecedentMemory:
     """Writes typed precedents to the store (always) and to Cognee (when enabled); recalls top-k."""
 
-    def __init__(self, store, settings=None, cognee: CogneeMemory | None = None):
+    def __init__(self, store, settings=None, cognee: CogneeMemory | CogneeCloudMemory | None = None):
         self.store = store
         self.cognee = cognee
         if cognee is None and settings is not None and getattr(settings, "cognee_enabled", False):
-            self.cognee = CogneeMemory(settings)
+            self.cognee = make_cognee(settings)
         self.last_backend = "Local"
 
     def all(self) -> list[Precedent]:

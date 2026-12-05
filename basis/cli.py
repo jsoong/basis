@@ -84,7 +84,11 @@ def cmd_cycle(args: argparse.Namespace) -> int:
             store=store,
             snapshots_dir=Path(args.snapshots_dir) if args.snapshots_dir else None,
             mode=mode,
+            live_llm=args.live_llm,
         )
+    except ValueError as exc:
+        print(f"basis cycle: {exc}", file=sys.stderr)
+        return 2
     except FileNotFoundError as exc:
         hint = "run `python -m basis.cli capture` first" if mode == Mode.REPLAY else "NEED: data/seeds/pairs.yaml"
         print(f"basis cycle: {exc} ({hint})", file=sys.stderr)
@@ -95,6 +99,13 @@ def cmd_cycle(args: argparse.Namespace) -> int:
         p = d.pricing
         econ = f"Q={p.contracts} net=${p.net_profit_total:.6f}" if p is not None else "unpriced"
         print(f"  {d.route.value:<8} {d.pair_id}: {', '.join(d.reasons)} | {d.rules.label.value} | {econ}")
+        if d.rules.llm_error:
+            print(f"           {d.rules.llm_error}")
+    if result.mode == Mode.REPLAY and not args.live_llm and any(
+        d.rules.llm_error and "no cached verdict" in d.rules.llm_error for d in result.decisions
+    ):
+        print("hint: replay is offline; re-run with --live-llm to check uncached pairs with Gemini, "
+              "then copy data/cache/verdicts/*.json into data/fixtures/verdicts/")
     print(f"decisions: {len(result.decisions)}, paper trades: {len(result.trades)}")
     print(str(result.chain))
     return 0 if result.chain is not None and result.chain.ok else 1
@@ -180,6 +191,8 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--pair", default=None, help="only run this pair_id")
     c.add_argument("--snapshots-dir", default=None, help="snapshot root (default: data/snapshots)")
     c.add_argument("--ledger-dir", default=None, help="JSONL ledger dir (default: data/ledger)")
+    c.add_argument("--live-llm", action="store_true",
+                   help="replay only: send verdict-cache misses to live Gemini + Decision-1")
     c.set_defaults(func=cmd_cycle)
 
     c = sub.add_parser("eval", help="compare human prelabels against verifier labels")

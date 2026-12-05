@@ -77,6 +77,7 @@ def check_rules(
     cache: VerdictCache | None = None,
     decision: DecisionGate | None = None,
     now: datetime | None = None,
+    live_llm: bool = False,
 ) -> RulesCheckResult:
     """Run the full check for one pair. Never raises on LLM trouble: sets `llm_error` instead."""
     text_a, text_b = market_a.rules_text, market_b.rules_text
@@ -150,15 +151,16 @@ def check_rules(
         flags.append(injection.LLM_FLAG)
     tier2 = gate_tier2(_to_tier2(out), text_a, text_b)
 
-    # SPEC §16: Decision-1 runs after a fresh extraction in live mode only; replay reads the
-    # probabilities cached beside the verdict. The gate itself never raises.
+    # SPEC §16: Decision-1 runs after a fresh extraction in live mode (or an explicit
+    # `live_llm` replay over a captured snapshot); plain replay reads the probabilities cached
+    # beside the verdict. The gate itself never raises.
     dec = DecisionResult()
     if cached:
         try:
             dec = DecisionResult.model_validate(cached[1].get("decision") or {})
         except ValueError:
             dec = DecisionResult()
-    elif decision is not None and mode == Mode.LIVE:
+    elif decision is not None and (mode == Mode.LIVE or live_llm):
         dec = decision.decide(text_a, text_b)
     if dec.injection_prob is not None and dec.injection_prob > DECISION_INJECTION_MAX:
         flags.append(injection.DECISION_FLAG)

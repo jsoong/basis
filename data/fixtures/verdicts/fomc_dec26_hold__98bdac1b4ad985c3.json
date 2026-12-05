@@ -1,0 +1,60 @@
+{
+  "key": "98bdac1b4ad985c362ebfd635ce8ed9d4863b64354865975718f767ea90ede7b",
+  "pair_id": "fomc_dec26_hold",
+  "rules_sha256_a": "f3ce57b289fb356336ffa659550b204e04471f24575c5948e015aba45bef6202",
+  "rules_sha256_b": "f396b94babf4a0e3f3caaaebabe14cb54558e4f740eb661ec301150ed4531053",
+  "model": "gemini-4-hydrogen",
+  "prompt_version": "v1",
+  "synthetic": false,
+  "llm_output_sha256": "b2f2bcf163fbd72424a4a20b58c340f5c98f2e9458f4f14a7fbcbf5f1c68baa6",
+  "cached_at": "2026-12-05T19:58:37.672425+00:00",
+  "decision": {
+    "equiv_prob": 0.7926137671843517,
+    "injection_prob": 0.021455322835448525,
+    "model": "gemini-decision-1"
+  },
+  "output": {
+    "findings": [
+      {
+        "dimension": "event_definition",
+        "relation": "SAME",
+        "quote_a": "If the Federal Reserve does a Hike of 0bps on December 09, 2026, then the market resolves to Yes.",
+        "quote_b": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+        "explanation": "Both contracts resolve YES if the Federal Reserve makes a 0 bps change (no change) to the target federal funds rate at the December 2026 FOMC meeting."
+      },
+      {
+        "dimension": "resolution_source",
+        "relation": "SAME",
+        "quote_a": "Federal Reserve - https://www.federalreserve.gov",
+        "quote_b": "The resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.",
+        "explanation": "Both markets rely on official Federal Reserve publications on federalreserve.gov, with Market B specifically naming the FOMC statement and calendar page."
+      },
+      {
+        "dimension": "cutoff_time",
+        "relation": "DIFFERENT",
+        "quote_a": "If the Federal Reserve does a Hike of 0bps on December 09, 2026, then the market resolves to Yes.",
+        "quote_b": "This market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+        "explanation": "Market A is tied strictly to December 09, 2026, whereas Market B allows resolution until the end date of the next scheduled FOMC meeting if the December statement is delayed."
+      }
+    ],
+    "tier2": [
+      {
+        "topic": "postponement_cancellation",
+        "differs": true,
+        "severity": "medium",
+        "quote_a": "If the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+        "quote_b": "If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+        "summary": "Market A resolves to Fed maintains rate immediately if the meeting does not occur on its scheduled date, while Market B waits until the end date of the next scheduled meeting before resolving to No change."
+      },
+      {
+        "topic": "oracle_dispute_governance",
+        "differs": true,
+        "severity": "medium",
+        "quote_a": null,
+        "quote_b": null,
+        "summary": "Neither rules text details dispute governance, leaving standard venue-level structural differences between Kalshi (CFTC-regulated exchange) and Polymarket (UMA optimistic oracle)."
+      }
+    ],
+    "injection_suspected": false
+  }
+}

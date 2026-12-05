@@ -1,0 +1,60 @@
+{
+  "key": "da8e3806fad2dce2d8b14ee281aeedbf566c808a7af05b05943bbc07aed82815",
+  "pair_id": "nba_dec06_nyk_spread_subset",
+  "rules_sha256_a": "9631dcd981878592b3a48f9e957449220b32f39a915c6b67becb0f0f0f411458",
+  "rules_sha256_b": "0242129e1bd611b59e1a06eec1b87fd16efbc802d7870a9e37cebbc18cfdf15b",
+  "model": "gemini-4-hydrogen",
+  "prompt_version": "v1",
+  "synthetic": false,
+  "llm_output_sha256": "b7b70c06bc3ffba8e6a285459103d5451c24638008f6dcbbf64582b57c6ab39c",
+  "cached_at": "2026-12-05T20:08:24.382154+00:00",
+  "decision": {
+    "equiv_prob": 0.10048878294026675,
+    "injection_prob": 0.05724006618914942,
+    "model": "gemini-decision-1"
+  },
+  "output": {
+    "findings": [
+      {
+        "dimension": "event_definition",
+        "relation": "B_NARROWER",
+        "quote_a": "If New York wins the Washington vs New York Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+        "quote_b": "This market will resolve to \"Knicks\" if the Knicks win the game by 12 or more points.",
+        "explanation": "Market A resolves YES if the Knicks win the game by any margin, whereas Market B resolves to Knicks only if the Knicks win by 12 or more points; every outcome where B resolves to Knicks also resolves A to Yes, but not vice versa."
+      },
+      {
+        "dimension": "resolution_source",
+        "relation": "DIFFERENT",
+        "quote_a": "ESPN - https://www.espn.com",
+        "quote_b": "If this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand.",
+        "explanation": "Market A lists both ESPN (espn.com) and the Governing League (nba.com) as settlement sources, whereas Market B lists only nba.com as its resolution source."
+      },
+      {
+        "dimension": "cutoff_time",
+        "relation": "DIFFERENT",
+        "quote_a": "If the Washington vs New York game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result.",
+        "quote_b": "If the game is canceled, does not start by Tuesday, December 8, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.",
+        "explanation": "Market A uses a 48-hour window from the originally scheduled start time for the game to begin, whereas Market B uses a fixed cutoff of Tuesday, December 8, 2026, 11:59 PM ET for both starting and having an official result."
+      }
+    ],
+    "tier2": [
+      {
+        "topic": "postponement_cancellation",
+        "differs": true,
+        "severity": "medium",
+        "quote_a": "If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.",
+        "quote_b": "If the game is canceled, does not start by Tuesday, December 8, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.",
+        "summary": "Market A resolves cancelled or unstarted games (after 48 hours) to a fair price, whereas Market B resolves cancelled, unstarted, or abandoned games (after Dec 8, 11:59 PM ET) 50-50."
+      },
+      {
+        "topic": "oracle_dispute_governance",
+        "differs": true,
+        "severity": "medium",
+        "quote_a": null,
+        "quote_b": null,
+        "summary": "Neither contract text explicitly details dispute governance, reflecting the standard venue-level structural difference between Kalshi CFTC-regulated exchange governance and Polymarket UMA optimistic oracle resolution."
+      }
+    ],
+    "injection_suspected": false
+  }
+}

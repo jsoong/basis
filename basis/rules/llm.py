@@ -18,7 +18,9 @@ from pydantic import BaseModel, ValidationError
 from basis.config import CACHE_DIR, DECISION_MODEL, VERDICTS_DIR, Settings
 from basis.rules.prompt import LLMRulesOutput
 
-LLM_TIMEOUT_S = 60
+# Hydrogen at thinking=medium was measured at 66-172 s per extraction on live rulebooks
+# (2026-12-05); 60 s turned every call into 504 DEADLINE_EXCEEDED -> LLM_ERROR.
+LLM_TIMEOUT_S = 300
 CACHE_VERDICTS_DIR = CACHE_DIR / "verdicts"
 DECISION_TIMEOUT_S = 30
 log = logging.getLogger(__name__)

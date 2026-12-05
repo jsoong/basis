@@ -1,0 +1,60 @@
+{
+  "key": "10d18ad3af0daab9b22866b76c03290f449b43520950f887c7a404b5a88dc0fd",
+  "pair_id": "nyc_temp_dec06_station_trap",
+  "rules_sha256_a": "89f3566cb3d2c7746f29ad81b80140fff52c12799da7a8f53e3a3df59049c1f0",
+  "rules_sha256_b": "46f9659c5c7dadc66317db8db9454de970cdddc00397dab4bafeb7bbd17013cf",
+  "model": "gemini-4-hydrogen",
+  "prompt_version": "v1",
+  "synthetic": false,
+  "llm_output_sha256": "c345a5afb1919875dfb3b76e95622e309bfd512e0dc6ea8dc378b02fb1653bd7",
+  "cached_at": "2026-12-05T20:06:02.787910+00:00",
+  "decision": {
+    "equiv_prob": 0.11456786438655372,
+    "injection_prob": 0.04653192941965659,
+    "model": "gemini-decision-1"
+  },
+  "output": {
+    "findings": [
+      {
+        "dimension": "event_definition",
+        "relation": "DIFFERENT",
+        "quote_a": "If the maximum temperature recorded at New York City (CLINYC) for Dec 6, 2026, is between 54-55° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+        "quote_b": "This market will resolve to the temperature range that contains the highest temperature reported at LaGuardia Airport (KLGA) on 6 Dec '26.",
+        "explanation": "Market A measures the maximum temperature recorded at New York City (CLINYC) according to The Weather Company, whereas Market B measures the highest temperature reported at LaGuardia Airport (KLGA) via METAR observations."
+      },
+      {
+        "dimension": "resolution_source",
+        "relation": "DIFFERENT",
+        "quote_a": "the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.",
+        "quote_b": "In the event that the Aviation Weather Center has published no routine observation reporting a temperature for the observation date by 11:59 PM ET on the day following the observation date, the Weather Underground Daily Observations table will be used as the resolution source.",
+        "explanation": "Market A uses The Weather Company (weather.com/kalshi) as its sole resolution source, whereas Market B uses Aviation Weather Center METAR observations for KLGA with Weather Underground Daily Observations as a fallback."
+      },
+      {
+        "dimension": "cutoff_time",
+        "relation": "SAME",
+        "quote_a": "The Last Trading Time will be 11:59 PM local time on December 06, 2026 regardless of any data releases or events occurring.",
+        "quote_b": "An observation counts if its time stamp, converted to the station's local time (including any daylight-saving shift in effect), falls on the observation date.",
+        "explanation": "Both markets measure temperatures occurring on the December 6, 2026 calendar day in New York local time, although their final data-availability and expiration deadlines differ."
+      }
+    ],
+    "tier2": [
+      {
+        "topic": "postponement_cancellation",
+        "differs": true,
+        "severity": "medium",
+        "quote_a": "If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi.",
+        "quote_b": "In the event that neither source has published data sufficient to determine a temperature for the observation date by 11:59 PM ET on the day following the observation date, this market will resolve to the lowest bracket.",
+        "summary": "If data is unavailable by the deadline, Market A resolves to the last fair price determined by Kalshi, whereas Market B resolves to the lowest temperature bracket."
+      },
+      {
+        "topic": "oracle_dispute_governance",
+        "differs": true,
+        "severity": "medium",
+        "quote_a": "If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first.",
+        "quote_b": "If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.",
+        "summary": "Market A grants sole discretion to the Kalshi Exchange to hold expiration for erroneous data revisions, whereas Market B allows up to seven calendar days for a source correction before Polymarket issues a Clarification."
+      }
+    ],
+    "injection_suspected": false
+  }
+}

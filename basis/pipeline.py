@@ -110,6 +110,7 @@ def decide_pair(
     synthetic: bool = False,
     data_error: str = "",
     now: datetime | None = None,
+    live_llm: bool = False,
 ) -> Decision:
     """Stages 2-5 for one pair. Pure of side effects apart from the verdict cache."""
     now = now or datetime.now(timezone.utc)
@@ -129,7 +130,7 @@ def decide_pair(
     rules = check_rules(
         seed.pair_id, ma, mb, llm,
         model=None if llm is not None else settings.gemini_model,
-        mode=mode, cache=cache, decision=decision_gate, now=now,
+        mode=mode, cache=cache, decision=decision_gate, now=now, live_llm=live_llm,
     )
     caps = compute_caps(open_trades(store), ma.event_id, rules.tier2, gate)
 
@@ -242,8 +243,11 @@ def run_cycle(
     kill_switch: bool | None = None,
     mode: Mode | None = None,
     now: datetime | None = None,
+    live_llm: bool = False,
 ) -> CycleResult:
-    """Run every seed pair once. Replay never touches the network or an LLM that was not injected."""
+    """Run every seed pair once. Replay never touches the network or an LLM that was not injected,
+    unless `live_llm=True`: then snapshot market data is replayed and verdict-cache misses go to
+    live Gemini + Decision-1 (how tracked verdict fixtures are produced for a captured snapshot)."""
     settings = settings or config.get_settings()
     mode = mode or settings.basis_mode
     store = store if store is not None else get_store(settings)
@@ -259,6 +263,13 @@ def run_cycle(
         seeds, sid, synthetic = snap.seeds, snap.snapshot_id, snap.synthetic
         captured_at = snap.manifest.get("captured_at")
         fetch = snap.pair
+        if live_llm:
+            if not settings.gemini_api_key:
+                raise ValueError("live_llm needs GEMINI_API_KEY in .env")
+            from basis.rules.llm import GeminiDecision, GeminiLLM
+
+            llm = llm if llm is not None else GeminiLLM(settings)
+            decision_gate = decision_gate if decision_gate is not None else GeminiDecision(settings)
     else:
         from basis.adapters.base import HttpxClient, fetch_pair
         from basis.adapters.kalshi import KalshiAdapter
@@ -293,7 +304,7 @@ def run_cycle(
             decision = decide_pair(
                 seed, pair, settings=settings, store=store, router_config=router_config, mode=mode,
                 kill_switch=kill, llm=llm, cache=cache, decision_gate=decision_gate,
-                snapshot_id=sid, synthetic=synthetic, data_error=error, now=now,
+                snapshot_id=sid, synthetic=synthetic, data_error=error, now=now, live_llm=live_llm,
             )
             trade = record_decision(decision, pair, store=store, router_config=router_config, kill_switch=kill)
             result.decisions.append(decision)
