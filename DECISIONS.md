@@ -9,3 +9,4 @@ Format: `HH:MM ET | decision | why | how to undo`
 13:15 ET | `AUTO_SERIES_ALLOWLIST` held as a raw string in `Settings`, parsed by `auto_series_allowlist_set` (upper-cased) | pydantic-settings JSON-decodes list fields, which breaks on comma-separated values | Change the field to `list[str]` with a custom validator
 13:15 ET | Added `tests/test_scaffold.py` (not in the SPEC §2 layout) | M0 gate needs a green pytest run before any spec'd test file exists | Delete the file
 13:15 ET | M0 started ~13:13 ET, about 2 h behind the SPEC §14 windows | Supervisor start time | None; apply the §14 cut order as later milestones overrun
+13:21 ET | Added `.gitattributes` with `data/** -text` | `core.autocrlf` would rewrite line endings in snapshots/fixtures and change their SHA-256 on another clone | Delete `.gitattributes`

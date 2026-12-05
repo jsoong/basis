@@ -1,0 +1,2 @@
+# Fixtures and snapshots are hashed (rules SHA-256, receipt chain): never rewrite their line endings.
+data/** -text
