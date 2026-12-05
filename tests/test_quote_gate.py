@@ -293,3 +293,65 @@ def test_tracked_synthetic_verdict_replays_with_no_llm(tmp_path):
     doc = json.loads(next(VERDICTS_DIR.glob(f"{SYNTH_PAIR_ID}__*.json")).read_text(encoding="utf-8"))
     assert doc["synthetic"] is True and doc["model"] == "mock-llm"
     assert doc["llm_output_sha256"] == r.llm_output_sha256
+
+
+# --- SPEC §16: Gemini Decision 1 gate --------------------------------------------------------
+def test_decision_gate_live_only_and_cached_for_replay(tmp_path, caplog):
+    from basis.rules.llm import MockDecision
+
+    a, b = synth_pair()
+    # Replay never calls the gate; probabilities stay None.
+    dec = MockDecision(equiv_prob=0.96, injection_prob=0.02)
+    r = check_rules("d", a, b, MockLLM([good_output()]), mode=Mode.REPLAY, decision=dec)
+    assert dec.calls == 0 and r.decision_equiv_prob is None and r.decision_model is None
+
+    cache = VerdictCache(cache_dir=tmp_path / "cache", fixtures_dir=tmp_path / "fx")
+    r = check_rules("d", a, b, MockLLM([good_output()]), mode=Mode.LIVE, decision=dec, cache=cache)
+    assert dec.calls == 1
+    assert (r.decision_equiv_prob, r.decision_injection_prob, r.decision_model) == (0.96, 0.02, "mock-decision")
+    assert r.injection_flags == [] and r.label == PayoffLabel.EQUIVALENT_NORMAL
+
+    # Served from cache with no LLM and no gate: the probabilities replay offline.
+    r2 = check_rules("d", a, b, None, model="mock-llm", mode=Mode.LIVE, cache=cache)
+    assert (r2.decision_equiv_prob, r2.decision_injection_prob) == (0.96, 0.02)
+
+
+def test_decision_injection_threshold_is_strictly_above_025():
+    from basis.rules.llm import MockDecision
+
+    a, b = synth_pair()
+
+    def flags(p):
+        return check_rules(
+            "d", a, b, MockLLM([good_output()]), mode=Mode.LIVE, decision=MockDecision(0.99, p)
+        ).injection_flags
+
+    assert flags(0.25) == []
+    assert flags(0.26) == [injection.DECISION_FLAG] == ["decision1_injection"]
+
+
+def test_decision_error_leaves_none_and_never_crashes(caplog):
+    from basis.rules.llm import MockDecision, _prob
+
+    a, b = synth_pair()
+    with caplog.at_level("WARNING"):
+        r = check_rules(
+            "d", a, b, MockLLM([good_output()]), mode=Mode.LIVE, decision=MockDecision(error=True)
+        )
+    assert r.decision_equiv_prob is None and r.decision_injection_prob is None
+    assert r.injection_flags == [] and r.label == PayoffLabel.EQUIVALENT_NORMAL
+    assert "Decision-1 call failed" in caplog.text
+    assert _prob(None) is None and _prob(type("A", (), {"noul": 1.7})()) is None
+    assert _prob(type("A", (), {"noul": 0.95})()) == 0.95
+
+
+def test_decision_request_shape_matches_sdk():
+    """The question payload validates against the installed google-genai decision types."""
+    from google.genai._gaos.types.decisions.noulquestion import NoulQuestion
+
+    from basis.rules.llm import DECISION_QUESTIONS, decision_input
+
+    assert set(DECISION_QUESTIONS) == {"payoff_equivalent", "prompt_injection"}
+    for q_ in DECISION_QUESTIONS.values():
+        assert NoulQuestion.model_validate(q_).type == "noul"
+    assert "<rules_a>\nA\n</rules_a>" in decision_input("A", "B")

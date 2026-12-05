@@ -39,7 +39,7 @@ def test_offline_settings_defaults(monkeypatch):
         monkeypatch.delenv(var, raising=False)
     s = config.offline_settings()
     assert s.basis_mode == Mode.REPLAY and s.is_replay
-    assert s.gemini_model == "gemini-3.8-flash"
+    assert s.gemini_model == "gemini-4-hydrogen"  # SPEC §16
     assert s.thinking_level == "medium"
     assert s.auto_series_allowlist_set == frozenset()  # fail-closed
     assert s.tier2_high_escalates is True

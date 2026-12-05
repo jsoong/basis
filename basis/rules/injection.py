@@ -18,6 +18,7 @@ PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 LLM_FLAG = "LLM:INJECTION_SUSPECTED"
+DECISION_FLAG = "decision1_injection"  # SPEC §16: Decision-1 injection probability > 0.25
 
 
 def scan(rules_text: str) -> list[str]:

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from basis.config import PROMPT_VERSION
+from basis.config import DECISION_INJECTION_MAX, PROMPT_VERSION
 from basis.models import (
     Mode,
     PayoffLabel,
@@ -20,7 +20,14 @@ from basis.models import (
 from basis.rules import injection
 from basis.rules.canonical import rules_sha256, settlement_source_precheck
 from basis.rules.labels import derive_label
-from basis.rules.llm import LLMError, RulesLLM, VerdictCache, output_sha256
+from basis.rules.llm import (
+    DecisionGate,
+    DecisionResult,
+    LLMError,
+    RulesLLM,
+    VerdictCache,
+    output_sha256,
+)
 from basis.rules.prompt import LLMRulesOutput, build_prompt, build_repair_prompt
 from basis.rules.quote_gate import gate_tier1, gate_tier2
 
@@ -68,6 +75,7 @@ def check_rules(
     model: str | None = None,
     mode: Mode = Mode.REPLAY,
     cache: VerdictCache | None = None,
+    decision: DecisionGate | None = None,
     now: datetime | None = None,
 ) -> RulesCheckResult:
     """Run the full check for one pair. Never raises on LLM trouble: sets `llm_error` instead."""
@@ -82,7 +90,10 @@ def check_rules(
     )
     flags = injection.scan_pair(text_a, text_b)
 
-    def result(findings, tier2, quote_failed=False, llm_sha="", llm_error=None) -> RulesCheckResult:
+    def result(
+        findings, tier2, quote_failed=False, llm_sha="", llm_error=None, dec: DecisionResult | None = None
+    ) -> RulesCheckResult:
+        dec = dec or DecisionResult()
         label = derive_label(findings, hard)
         return RulesCheckResult(
             pair_id=pair_id,
@@ -100,6 +111,9 @@ def check_rules(
             prompt_version=PROMPT_VERSION,
             llm_output_sha256=llm_sha,
             llm_error=llm_error,
+            decision_equiv_prob=dec.equiv_prob,
+            decision_injection_prob=dec.injection_prob,
+            decision_model=dec.model,
             contract_terms_url=market_a.contract_terms_url,
             checked_at=now or datetime.now(timezone.utc),
         )
@@ -135,9 +149,25 @@ def check_rules(
     if out.injection_suspected:
         flags.append(injection.LLM_FLAG)
     tier2 = gate_tier2(_to_tier2(out), text_a, text_b)
+
+    # SPEC §16: Decision-1 runs after a fresh extraction in live mode only; replay reads the
+    # probabilities cached beside the verdict. The gate itself never raises.
+    dec = DecisionResult()
+    if cached:
+        try:
+            dec = DecisionResult.model_validate(cached[1].get("decision") or {})
+        except ValueError:
+            dec = DecisionResult()
+    elif decision is not None and mode == Mode.LIVE:
+        dec = decision.decide(text_a, text_b)
+    if dec.injection_prob is not None and dec.injection_prob > DECISION_INJECTION_MAX:
+        flags.append(injection.DECISION_FLAG)
+
     if cache is not None and not cached and not failures:
-        cache.put(pair_id, sha_a, sha_b, model_name, PROMPT_VERSION, out)
-    return result(findings, tier2, quote_failed=bool(failures), llm_sha=output_sha256(out))
+        cache.put(pair_id, sha_a, sha_b, model_name, PROMPT_VERSION, out, decision=dec)
+    return result(
+        findings, tier2, quote_failed=bool(failures), llm_sha=output_sha256(out), dec=dec
+    )
 
 
 def rules_unchanged(rules: RulesCheckResult, market_a: VenueMarket, market_b: VenueMarket) -> bool:

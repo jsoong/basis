@@ -135,6 +135,9 @@ class RulesCheckResult(BaseModel):
     prompt_version: str
     llm_output_sha256: str
     llm_error: str | None = None
+    decision_equiv_prob: float | None = None      # SPEC §16: Gemini Decision 1, live mode only
+    decision_injection_prob: float | None = None
+    decision_model: str | None = None
     contract_terms_pdf: Literal["unread"] = "unread"
     contract_terms_url: str | None = None
     checked_at: datetime

@@ -52,6 +52,10 @@ KALSHI_FEE_BASE = Decimal("0.07")
 MONGO_TIMEOUT_MS = 3000
 COGNEE_TIMEOUT_S = 15.0
 PROMPT_VERSION = "v1"
+# SPEC §16 Decision-1 gate (applied only when the probability is not None)
+DECISION_MODEL = "gemini-decision-1"
+DECISION_INJECTION_MAX = 0.25  # > this -> injection flag "decision1_injection"
+DECISION_EQUIV_MIN = 0.90  # < this on EQUIVALENT_NORMAL -> ESCALATE: LOW_DECISION_CONFIDENCE
 VALID_THINKING_LEVELS = ("low", "medium", "high")
 
 
@@ -68,7 +72,7 @@ class Settings(BaseSettings):
     basis_snapshot: str = ""
 
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-3.8-flash"
+    gemini_model: str = "gemini-4-hydrogen"  # SPEC §16
     gemini_thinking_level: str = "medium"
 
     # Kept as a raw comma-separated string; use `.auto_series_allowlist_set`.
