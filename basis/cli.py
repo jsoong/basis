@@ -73,6 +73,41 @@ def cmd_find(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_cycle(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from basis import config
+    from basis.ledger.store import get_store
+    from basis.models import Mode
+    from basis.pipeline import run_cycle
+
+    settings = config.get_settings()
+    mode = Mode.REPLAY if (args.snapshot or args.snapshots_dir) else settings.basis_mode
+    store = get_store(settings, Path(args.ledger_dir) if args.ledger_dir else None)
+    try:
+        result = run_cycle(
+            settings,
+            snapshot_id=args.snapshot,
+            pair_id=args.pair,
+            store=store,
+            snapshots_dir=Path(args.snapshots_dir) if args.snapshots_dir else None,
+            mode=mode,
+        )
+    except FileNotFoundError as exc:
+        hint = "run `python -m basis.cli capture` first" if mode == Mode.REPLAY else "NEED: data/seeds/pairs.yaml"
+        print(f"basis cycle: {exc} ({hint})", file=sys.stderr)
+        return 2
+    tag = "SYNTHETIC REPLAY" if result.synthetic else ("REPLAY" if result.mode == Mode.REPLAY else "LIVE")
+    print(f"cycle {result.snapshot_id} [{tag}] store={result.backend} (paper trades only)")
+    for d in result.decisions:
+        p = d.pricing
+        econ = f"Q={p.contracts} net=${p.net_profit_total:.6f}" if p is not None else "unpriced"
+        print(f"  {d.route.value:<8} {d.pair_id}: {', '.join(d.reasons)} | {d.rules.label.value} | {econ}")
+    print(f"decisions: {len(result.decisions)}, paper trades: {len(result.trades)}")
+    print(str(result.chain))
+    return 0 if result.chain is not None and result.chain.ok else 1
+
+
 def cmd_status(_args: argparse.Namespace) -> int:
     from basis import config
 
@@ -108,7 +143,9 @@ def build_parser() -> argparse.ArgumentParser:
     c = sub.add_parser("cycle", help="run one pipeline cycle (ingest, check, price, risk, route, record)")
     c.add_argument("--snapshot", default=None, help="snapshot id under data/snapshots (replay mode)")
     c.add_argument("--pair", default=None, help="only run this pair_id")
-    c.set_defaults(func=_not_implemented("cycle", "M4"))
+    c.add_argument("--snapshots-dir", default=None, help="snapshot root (default: data/snapshots)")
+    c.add_argument("--ledger-dir", default=None, help="JSONL ledger dir (default: data/ledger)")
+    c.set_defaults(func=cmd_cycle)
 
     c = sub.add_parser("eval", help="compare human prelabels against verifier labels")
     c.add_argument("--snapshot", default=None)

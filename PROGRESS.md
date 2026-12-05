@@ -47,8 +47,8 @@
 - [x] `execution/paper_broker.py`
 - [x] `ledger/store.py` (`JsonlStore` + `MongoStore`, 6 collections, 3 s timeout)
 - [x] `ledger/receipts.py` (hash chain + `verify_chain()`)
-- [ ] `pipeline.py` + `cli cycle`
-- [ ] Gate: `test_router.py`, `test_receipts.py` green; `cli cycle` writes verified chain
+- [x] `pipeline.py` + `cli cycle`
+- [x] Gate: `test_router.py`, `test_receipts.py` green; `cli cycle` writes verified chain
 
 ## M5
 - [ ] `app/Home.py` single master-detail dashboard, 3 tabs, banners
