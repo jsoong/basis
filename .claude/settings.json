@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(.env)",
+      "Read(**/.env)",
+      "Read(./.env.local)",
+      "Edit(./.env)",
+      "Edit(.env)",
+      "Edit(**/.env)",
+      "Read(**/*.key)",
+      "Read(**/*.pem)",
+      "Read(./logs/**)",
+      "Bash(git push *)",
+      "Bash(git push)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean *)",
+      "Bash(rm -rf *)",
+      "Bash(cat .env*)",
+      "Bash(head .env*)",
+      "Bash(tail .env*)",
+      "Bash(type .env*)",
+      "Bash(Get-Content .env*)",
+      "Bash(printenv*)",
+      "Bash(env)"
+    ]
+  }
+}

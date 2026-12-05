@@ -1,0 +1,73 @@
+# Basis — Progress (mirrors SPEC §14)
+
+## M0
+- [x] `.venv` (Python 3.12) + dependencies installed
+- [x] `pyproject.toml`
+- [x] `basis/config.py` (settings + threshold constants)
+- [x] `basis/models.py` (domain models, SPEC §3)
+- [x] `.env.example`
+- [x] `basis/cli.py` skeleton (`capture|cycle|eval|regress|find|status`)
+- [x] Gate: `.venv/Scripts/python.exe -m pytest -q` green & `cli --help` works
+
+## M1
+- [ ] `adapters/base.py` Protocols + shared HTTP client (10 s timeout, 2 retries on 429/5xx)
+- [ ] `adapters/kalshi.py` (`/markets/{ticker}`, `/events/{id}` → `/series/{id}`, `/orderbook`, bid-to-ask inversion, fees)
+- [ ] `adapters/polymarket.py` (v1 + v2 token dispatch, `poly_yes_outcome`, unsorted books, fees)
+- [ ] `adapters/snapshot.py` + `cli capture` (never overwrite snapshots)
+- [ ] `adapters/replay.py`
+- [ ] `cli find`
+- [ ] If `data/seeds/pairs.yaml` missing: `note: NEED: data/seeds/pairs.yaml`, finish fixture tests
+- [ ] Gate: `tests/test_adapters_replay.py` green; live capture or fixture replay passes
+
+## M2
+- [ ] Write `tests/test_golden_math.py` (`G1–G9`, `S2`) FIRST
+- [ ] `pricing/money.py`
+- [ ] `pricing/fees.py`
+- [ ] `pricing/depth.py`
+- [ ] `pricing/carry.py`
+- [ ] `pricing/skew.py`
+- [ ] `pricing/pricer.py` (leg structure, size search, per-venue caps, slippage flag)
+- [ ] Gate: `pytest tests/test_golden_math.py -q` 100% green, expected values unchanged
+
+## M3
+- [ ] `rules/canonical.py` (canonical text, SHA-256, hybrid settlement-source pre-check)
+- [ ] `rules/injection.py`
+- [ ] `rules/prompt.py` + `rules/llm.py` (`gemini-3.8-flash`, rubric, 1x repair, tracked verdict cache, MockLLM)
+- [ ] `rules/quote_gate.py`
+- [ ] `rules/labels.py`
+- [ ] `rules/checker.py`
+- [ ] Gate: `test_quote_gate.py` & `test_labels.py` green; 1 live or cached pair verified
+
+## M4
+- [ ] `risk/caps.py`
+- [ ] `risk/gate.py` (Clopper-Pearson)
+- [ ] `routing/reasons.py` + `routing/router.py` (`R1–R17`)
+- [ ] `execution/paper_broker.py`
+- [ ] `ledger/store.py` (`JsonlStore` + `MongoStore`, 6 collections, 3 s timeout)
+- [ ] `ledger/receipts.py` (hash chain + `verify_chain()`)
+- [ ] `pipeline.py` + `cli cycle`
+- [ ] Gate: `test_router.py`, `test_receipts.py` green; `cli cycle` writes verified chain
+
+## M5
+- [ ] `app/Home.py` single master-detail dashboard, 3 tabs, banners
+- [ ] Guaranteed AUTO replay path (`synthetic: true` if live spreads negative)
+- [ ] Gate (CORE CHECKPOINT): headless Streamlit smoke check passes; Beats 1 & 2 work
+
+## M6
+- [ ] `review/queue.py` (review actions, dim-by-dim `AMBIGUOUS` resolution)
+- [ ] `review/precedents.py` local Jaccard (always on)
+- [ ] Cognee v1 adapter (`CHUNKS`, `self_improvement=False`, 15 s worker thread) — strict 20-min timebox
+- [ ] Gate: approving escalation fills trade, writes precedent & receipt; next similar pair recalls it
+
+## M7
+- [ ] `cli eval`
+- [ ] 5 regression cases (`synthetic: true` for 4 historical + live Dec 12)
+- [ ] `S1a/S1b/S2` scripted safety tests
+- [ ] Compact regression table on Tab 3
+- [ ] Gate: `test_pipeline_and_regress.py` green; 0/5 regression cases `AUTO`; `S1a/S1b/S2` blocked
+
+## FINAL
+- [ ] Finalize `README.md` (PowerShell runbook, architecture, citations, AI workflow disclosure, honest limits)
+- [ ] Tidy `DECISIONS.md`
+- [ ] Verify zero secrets staged
+- [ ] Gate: full `pytest -q` green, clean `git status`, `STATUS.md` `state: done`, commit `FINAL: done`
