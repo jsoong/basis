@@ -416,7 +416,7 @@ with tab_ledger:
     curve = pd.DataFrame(dash.cp_curve())
     line = alt.Chart(curve).mark_line(color="#2563eb").encode(
         x=alt.X("n:Q", title="clean audited AUTO decisions (k = 0 false equivalences)"),
-        y=alt.Y("upper_bound_95:Q", title="95% upper bound on false-equivalence rate", axis=alt.Axis(format="%")),
+        y=alt.Y("upper_bound_95:Q", title="95% UB false-equiv rate", axis=alt.Axis(format="%")),
         tooltip=["n", alt.Tooltip("upper_bound_95:Q", format=".2%")])
     rule = alt.Chart(pd.DataFrame({"y": [BREAK_EVEN_RATE]})).mark_rule(color="#b91c1c", strokeDash=[6, 4]).encode(y="y:Q")
     st.altair_chart((line + rule).properties(height=280), width="stretch")

@@ -734,3 +734,11 @@ Write `tests/test_golden_math.py` **FIRST in M2** and never alter expected value
   - `decision_injection_prob > 0.25` → append `"decision1_injection"` to `injection_flags` (`BLOCK: INJECTION_BLOCKED`).
   - `decision_equiv_prob < 0.90` on an `EQUIVALENT_NORMAL` pair → `ESCALATE: LOW_DECISION_CONFIDENCE` (checked right before `ALL_CHECKS_PASSED`).
 - Display `Decision-1 Calibrated Equiv Prob` (e.g., `96%`) as a metric/badge in the Workspace and Review Queue tabs.
+
+### Implemented Delta (Dec 5, 2026, post-freeze live wiring)
+
+- `LLM_TIMEOUT_S = 300` in `basis/rules/llm.py` (was 60): `gemini-4-hydrogen` at `thinking_level="medium"` measured 66–172 s per extraction on live rulebooks.
+- `cli cycle --snapshot <id> --live-llm`: replays snapshot market data and sends verdict-cache misses to live Hydrogen + Decision-1; plain replay stays offline and never constructs a client.
+- Decision-1 therefore also runs after a fresh extraction in a `--live-llm` replay (not only `BASIS_MODE=live`); probabilities are cached beside the verdict as before.
+- §11 Cognee Cloud: `CogneeCloudMemory` over `httpx` when `COGNEE_SERVICE_URL` + `COGNEE_API_KEY` are set (`X-Api-Key`; `POST /api/v1/add` multipart + `/cognify` with `runInBackground: true`; `/search` `CHUNKS`, `topK=3`; 15 s budget; local Jaccard fallback). The local `cognee` wheel is used only when no URL is set.
+- Six real verdicts for snapshot `20261205-193904` (live Kalshi + Polymarket capture, `gemini-4-hydrogen` + `gemini-decision-1`) are tracked in `data/fixtures/verdicts/`; `.env.example` now defaults `GEMINI_MODEL=gemini-4-hydrogen`.
