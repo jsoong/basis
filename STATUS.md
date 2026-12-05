@@ -1,7 +1,7 @@
 state: running
-milestone: M1
-task: M1.1 adapters base + kalshi
-tests: 7 passed, 0 failed
-last_commit: 6b55b45 M0: scaffold venv, pyproject, config, models, cli skeleton
-updated: 2026-12-05T13:20-05:00
-note: M0 done (pytest green, cli --help works). Started ~2h behind SPEC windows; data/seeds/pairs.yaml not present yet.
+milestone: M2
+task: M2.1 write tests/test_golden_math.py (G1-G9, S2) FIRST
+tests: 47 passed, 0 failed
+last_commit: M1: done
+updated: 2026-12-05T13:27-05:00
+note: NEED: data/seeds/pairs.yaml with prelabels and AUTO_SERIES_ALLOWLIST, then run `python -m basis.cli capture` before kickoff. M1 done on fixture replay; adapters + `cli find` verified live read-only.

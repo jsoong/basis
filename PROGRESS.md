@@ -10,14 +10,14 @@
 - [x] Gate: `.venv/Scripts/python.exe -m pytest -q` green & `cli --help` works
 
 ## M1
-- [ ] `adapters/base.py` Protocols + shared HTTP client (10 s timeout, 2 retries on 429/5xx)
-- [ ] `adapters/kalshi.py` (`/markets/{ticker}`, `/events/{id}` → `/series/{id}`, `/orderbook`, bid-to-ask inversion, fees)
-- [ ] `adapters/polymarket.py` (v1 + v2 token dispatch, `poly_yes_outcome`, unsorted books, fees)
-- [ ] `adapters/snapshot.py` + `cli capture` (never overwrite snapshots)
-- [ ] `adapters/replay.py`
-- [ ] `cli find`
-- [ ] If `data/seeds/pairs.yaml` missing: `note: NEED: data/seeds/pairs.yaml`, finish fixture tests
-- [ ] Gate: `tests/test_adapters_replay.py` green; live capture or fixture replay passes
+- [x] `adapters/base.py` Protocols + shared HTTP client (10 s timeout, 2 retries on 429/5xx)
+- [x] `adapters/kalshi.py` (`/markets/{ticker}`, `/events/{id}` → `/series/{id}`, `/orderbook`, bid-to-ask inversion, fees)
+- [x] `adapters/polymarket.py` (v1 + v2 token dispatch, `poly_yes_outcome`, unsorted books, fees)
+- [x] `adapters/snapshot.py` + `cli capture` (never overwrite snapshots)
+- [x] `adapters/replay.py`
+- [x] `cli find`
+- [x] If `data/seeds/pairs.yaml` missing: `note: NEED: data/seeds/pairs.yaml`, finish fixture tests
+- [x] Gate: `tests/test_adapters_replay.py` green; live capture or fixture replay passes
 
 ## M2
 - [ ] Write `tests/test_golden_math.py` (`G1–G9`, `S2`) FIRST

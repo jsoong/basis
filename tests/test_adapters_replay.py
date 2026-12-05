@@ -388,7 +388,7 @@ def _pair(fc):
 
 
 def test_pair_quotes_skew_within_limit_no_refetch():
-    fc = FakeClient(routes(), now=T0 + timedelta(seconds=3.2))
+    fc = FakeClient(routes(**{f"GET {K}/markets/KXTEST-26DEC05-A/orderbook": (BOOK_K, T0 + timedelta(seconds=3.2))}))
     k, p, ma, mb = _pair(fc)
     pq = get_pair_quotes(k, p, ma, mb)
     assert pq.skew_seconds == pytest.approx(3.2) and not pq.refetched
@@ -408,6 +408,17 @@ def test_pair_quotes_live_refetches_once_when_skew_too_large():
     assert fc.calls.count(f"GET {K}/markets/KXTEST-26DEC05-A/orderbook") == 2
 
 
+def test_skew_ignores_polymarket_last_change_timestamp():
+    # A quiet Polymarket book carries a day-old `timestamp`; that is not cross-venue skew.
+    old = TS_MS - 86_400_000
+    r = routes()
+    r[f"GET {C}/book?token_id=222"] = book_p([("0.47", "20")], [], ts=old)
+    r[f"GET {C}/book?token_id=111"] = book_p([("0.50", "40")], [], ts=old)
+    pq = get_pair_quotes(*_pair(FakeClient(r)))
+    assert pq.skew_seconds == 0.0 and not pq.refetched
+    assert pq.quotes_b[Side.YES].venue_ts == T0 - timedelta(days=1)
+
+
 def test_pair_quotes_replay_never_refetches():
     stale = (BOOK_K, T0 + timedelta(seconds=12))
     fc = FakeClient(routes(**{f"GET {K}/markets/KXTEST-26DEC05-A/orderbook": stale}), mode=Mode.REPLAY)
@@ -418,9 +429,10 @@ def test_pair_quotes_replay_never_refetches():
 # --- Snapshot capture + replay --------------------------------------------------------
 def test_capture_then_replay_round_trip(tmp_path):
     seeds = [seed(), seed(pair_id="p2-missing", kalshi_ticker="KXNOPE")]
-    fc = FakeClient(routes(), now=T0 + timedelta(seconds=2))
+    rts = routes(**{f"GET {K}/markets/KXTEST-26DEC05-A/orderbook": (BOOK_K, T0 + timedelta(seconds=2))})
+    fc = FakeClient(rts)
     live = fetch_pair(seeds[0], KalshiAdapter(fc), PolymarketAdapter(fc))
-    out = capture(seeds, FakeClient(routes(), now=T0 + timedelta(seconds=2)), snapshots_dir=tmp_path, snapshot_id="20261205-170000")
+    out = capture(seeds, FakeClient(rts), snapshots_dir=tmp_path, snapshot_id="20261205-170000")
 
     with (out / "manifest.json").open("r", encoding="utf-8") as fh:
         manifest = json.load(fh)

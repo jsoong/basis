@@ -226,7 +226,10 @@ class PolymarketAdapter:
             except HttpError:
                 return None
 
-        found = attempt(f"{self.gamma}/public-search", {"q": " ".join(words)})
+        found = attempt(
+            f"{self.gamma}/public-search",
+            {"q": " ".join(words), "events_status": "active", "limit_per_type": 20},
+        )
         if isinstance(found, dict):
             for ev in found.get("events") or []:
                 for m in (ev.get("markets") or []) if isinstance(ev, dict) else []:

@@ -178,7 +178,13 @@ class PairData:
 
 
 def latest_ts(quotes: dict[Side, LegQuote]) -> datetime:
-    return max((q.venue_ts or q.fetched_at) for q in quotes.values())
+    """Latest observation time of a venue's books.
+
+    Uses `fetched_at` on both venues. Polymarket's book `timestamp` is the time of the book's last
+    *change* (hours old on a quiet book) and Kalshi publishes none, so mixing them would measure
+    book quietness, not cross-venue skew. `venue_ts` stays on the LegQuote for the receipt.
+    """
+    return max(q.fetched_at for q in quotes.values())
 
 
 def compute_skew(quotes_a: dict[Side, LegQuote], quotes_b: dict[Side, LegQuote]) -> float:
