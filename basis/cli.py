@@ -6,17 +6,9 @@ from __future__ import annotations
 
 import argparse
 import sys
-from typing import Callable, Sequence
+from typing import Sequence
 
 from basis import __version__
-
-
-def _not_implemented(name: str, milestone: str) -> Callable[[argparse.Namespace], int]:
-    def run(_args: argparse.Namespace) -> int:
-        print(f"basis {name}: not implemented yet (lands in {milestone})", file=sys.stderr)
-        return 2
-
-    return run
 
 
 def cmd_capture(args: argparse.Namespace) -> int:
@@ -108,6 +100,49 @@ def cmd_cycle(args: argparse.Namespace) -> int:
     return 0 if result.chain is not None and result.chain.ok else 1
 
 
+def cmd_regress(_args: argparse.Namespace) -> int:
+    from basis import config
+    from basis.regression import run_suite
+
+    suite = run_suite(config.get_settings())
+    print("Regression & Safety Suite [SYNTHETIC paraphrased fixtures + scripted verdicts, replay, paper only]")
+    for r in suite.rows:
+        print(f"  {'PASS' if r.passed else 'FAIL'} {r.kind:<10} {r.case_id:<24} "
+              f"{r.route}: {', '.join(r.reasons)} | {r.label} (expected {r.expected})")
+    n_reg = sum(r.kind == "REGRESSION" for r in suite.rows)
+    auto_reg = sum(r.kind == "REGRESSION" and r.route == "AUTO" for r in suite.rows)
+    print(f"regression cases routed AUTO: {auto_reg}/{n_reg}")
+    print(f"AUTO false-equivalence count: {suite.auto_count}")
+    print("suite: " + ("OK" if suite.ok else "FAILED"))
+    return 0 if suite.ok else 1
+
+
+def cmd_eval(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from basis import config
+    from basis.regression import run_eval
+
+    try:
+        ev = run_eval(
+            config.get_settings(), snapshot_id=args.snapshot,
+            snapshots_dir=Path(args.snapshots_dir) if args.snapshots_dir else None,
+        )
+    except FileNotFoundError as exc:
+        print(f"basis eval: {exc}", file=sys.stderr)
+        return 2
+    print(f"eval: human prelabel vs verifier label on {ev.source} (replay, cached verdicts only)")
+    for r in ev.rows:
+        print(f"  {r.status:<10} {r.pair_id:<28} prelabel={r.prelabel:<17} verifier={r.label:<17} "
+              f"{r.route}: {', '.join(r.reasons)}")
+    print(f"pairs: {len(ev.rows)}, with a verdict: {ev.judged}, label agreement: {ev.agree}/{ev.judged}")
+    print(f"AUTO routes: {ev.auto_count}, AUTO false-equivalence count: {ev.auto_false_equivalence}")
+    if ev.circular:
+        print("CAVEAT: synthetic fixtures only. Prelabels and scripted verdicts share one author, so this "
+              "agreement is circular and is NOT evidence of verifier accuracy. Capture a real snapshot.")
+    return 0 if ev.auto_false_equivalence == 0 else 1
+
+
 def cmd_status(_args: argparse.Namespace) -> int:
     from basis import config
 
@@ -148,11 +183,12 @@ def build_parser() -> argparse.ArgumentParser:
     c.set_defaults(func=cmd_cycle)
 
     c = sub.add_parser("eval", help="compare human prelabels against verifier labels")
-    c.add_argument("--snapshot", default=None)
-    c.set_defaults(func=_not_implemented("eval", "M7"))
+    c.add_argument("--snapshot", default=None, help="snapshot id (default: latest; synthetic fixtures if none)")
+    c.add_argument("--snapshots-dir", default=None, help="snapshot root (default: data/snapshots)")
+    c.set_defaults(func=cmd_eval)
 
     c = sub.add_parser("regress", help="run known-divergence regression + scripted safety cases")
-    c.set_defaults(func=_not_implemented("regress", "M7"))
+    c.set_defaults(func=cmd_regress)
 
     c = sub.add_parser("find", help="discover candidate markets on both venues by keyword")
     c.add_argument("query", nargs="+", help="search words")

@@ -1,0 +1,20 @@
+{
+ "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHHIGHNY-26DEC05-B45",
+ "url": "https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHHIGHNY-26DEC05-B45",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "market": {
+   "ticker": "KXSYNTHHIGHNY-26DEC05-B45",
+   "event_ticker": "KXSYNTHHIGHNY-26DEC05",
+   "title": "Highest temperature in NYC on Dec 5, 2026?",
+   "yes_sub_title": "45 to 46",
+   "rules_primary": "If the highest temperature recorded in Central Park, New York for Dec 5, 2026, as reported by the National Weather Service Daily Climate Report, is between 45 and 46 degrees Fahrenheit, then the market resolves to Yes.",
+   "rules_secondary": "Revisions published after the first Daily Climate Report for the date are not considered.",
+   "status": "active",
+   "close_time": "2026-12-05T23:00:00Z",
+   "expected_expiration_time": "2026-12-06T02:00:00Z"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHS1B-26DEC05-HCG/orderbook",
+ "url": "https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHS1B-26DEC05-HCG/orderbook",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "orderbook_fp": {
+   "yes_dollars": [
+    [
+     "0.4400",
+     "30.00"
+    ],
+    [
+     "0.4300",
+     "5.00"
+    ]
+   ],
+   "no_dollars": [
+    [
+     "0.5500",
+     "8.00"
+    ],
+    [
+     "0.5400",
+     "10.00"
+    ],
+    [
+     "0.5200",
+     "50.00"
+    ]
+   ]
+  }
+ }
+}

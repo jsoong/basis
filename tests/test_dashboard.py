@@ -35,6 +35,7 @@ def sandbox(tmp_path, monkeypatch):
     import streamlit as st
 
     st.cache_resource.clear()  # Home.py caches its store; never reuse one from another test
+    st.cache_data.clear()      # Tab 3 caches the regression suite table
     return tmp_path
 
 
@@ -146,6 +147,7 @@ def test_streamlit_headless_smoke_beats_1_and_2(sandbox):
 
     at.button(key="run_cycle").click().run()
     assert not at.exception and not at.error
+    assert any("AUTO false-equivalence count: 0 | 8/8 cases held" in x.value for x in at.success)
     text = " ".join(m.value for m in at.markdown)
     assert "SYNTHETIC REPLAY" in at.markdown[0].value
     assert ">AUTO</span>" in text and "ALL_CHECKS_PASSED" in text and "<mark>" in text       # Beat 2 (default row)

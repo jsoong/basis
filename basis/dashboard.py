@@ -344,6 +344,14 @@ def cp_curve(n_max: int = 200, k: int = 0) -> list[dict]:
             for n in range(1, n_max + 1)]
 
 
+def suite_table() -> tuple[list[dict], int, bool]:
+    """Regression & Safety Suite rows for Tab 3: (rows, AUTO false-equivalence count, all passed)."""
+    from basis.regression import run_suite
+
+    suite = run_suite(config.get_settings())
+    return [r.as_dict() for r in suite.rows], suite.auto_count, suite.ok
+
+
 def chain_text(store: Store) -> tuple[bool, str]:
     status = verify_chain(store)
     return status.ok, str(status)

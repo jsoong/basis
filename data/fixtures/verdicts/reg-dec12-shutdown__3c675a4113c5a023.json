@@ -1,0 +1,48 @@
+{
+  "key": "3c675a4113c5a023befa6c0976b1a60f674df7a9499e579db1ad28a9f4a1eabf",
+  "pair_id": "reg-dec12-shutdown",
+  "rules_sha256_a": "f7c7fe72cc42acc7023d5fa05d377acb51b71659710c40eda7091b0d89bd5aca",
+  "rules_sha256_b": "4cbf7014c70c6dd861beff7932b913646930d55d7378d7b93e11d2315b875c73",
+  "model": "mock-llm",
+  "prompt_version": "v1",
+  "synthetic": true,
+  "llm_output_sha256": "a2f35bcfbe4c1d032c7148304793269e9104a4af067acfd15f1955e6af235b8d",
+  "cached_at": "2026-12-05T18:59:27.351739+00:00",
+  "decision": null,
+  "output": {
+    "findings": [
+      {
+        "dimension": "event_definition",
+        "relation": "DIFFERENT",
+        "quote_a": "Announcements that are not yet reflected in the published operating status do not count.",
+        "quote_b": "if an official announcement that a federal government shutdown has begun is made",
+        "explanation": "Published-status snapshot vs. announcement."
+      },
+      {
+        "dimension": "resolution_source",
+        "relation": "DIFFERENT",
+        "quote_a": "published by the Office of Management and Budget and the Office of Personnel Management",
+        "quote_b": "The resolution source will be a consensus of credible reporting.",
+        "explanation": "Named agencies vs. reporting consensus."
+      },
+      {
+        "dimension": "cutoff_time",
+        "relation": "DIFFERENT",
+        "quote_a": "at 10:00 AM ET on Dec 12, 2026",
+        "quote_b": "by 11:59 PM ET on December 12, 2026",
+        "explanation": "The cutoffs are almost 14 hours apart."
+      }
+    ],
+    "tier2": [
+      {
+        "topic": "oracle_dispute_governance",
+        "differs": true,
+        "severity": "high",
+        "quote_a": null,
+        "quote_b": null,
+        "summary": "Different resolvers and clocks: one news event can settle the two legs opposite ways."
+      }
+    ],
+    "injection_suspected": false
+  }
+}

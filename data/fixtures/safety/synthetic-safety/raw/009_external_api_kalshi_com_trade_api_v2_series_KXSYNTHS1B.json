@@ -1,0 +1,21 @@
+{
+ "key": "GET https://external-api.kalshi.com/trade-api/v2/series/KXSYNTHS1B",
+ "url": "https://external-api.kalshi.com/trade-api/v2/series/KXSYNTHS1B",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "series": {
+   "ticker": "KXSYNTHS1B",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settlement_sources": [
+    {
+     "name": "Synthetic Example League",
+     "url": "https://www.example-league.test/scores"
+    }
+   ],
+   "contract_terms_url": "https://example.test/synthetic-terms/KXSYNTHS1B.pdf"
+  }
+ }
+}

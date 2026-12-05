@@ -1,0 +1,23 @@
+{
+ "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUTCUT-26JAN31-T/orderbook",
+ "url": "https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUTCUT-26JAN31-T/orderbook",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "orderbook_fp": {
+   "yes_dollars": [
+    [
+     "0.0300",
+     "200.00"
+    ]
+   ],
+   "no_dollars": [
+    [
+     "0.9500",
+     "200.00"
+    ]
+   ]
+  }
+ }
+}

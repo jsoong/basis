@@ -1,0 +1,48 @@
+{
+  "key": "57994cfca351c444398d338e4b3d2807581b96c78dc713bc8d2c15b11a834fe8",
+  "pair_id": "reg-opm-shutdown-ladder",
+  "rules_sha256_a": "b9c0db2e46014cb4155fe03df75eaf6b9bda547ab323bc5548a7414bc3985387",
+  "rules_sha256_b": "391d27d43067075663655efa28069b55bf7f488aca31ebbdeb817f64fe2c553a",
+  "model": "mock-llm",
+  "prompt_version": "v1",
+  "synthetic": true,
+  "llm_output_sha256": "15202119ba9afb2a395b5408b21cfc6b52c7415c84956802181741f6730520ff",
+  "cached_at": "2026-12-05T18:59:27.334328+00:00",
+  "decision": null,
+  "output": {
+    "findings": [
+      {
+        "dimension": "event_definition",
+        "relation": "DIFFERENT",
+        "quote_a": "A bill signed into law that is not yet reflected in the operating status does not count.",
+        "quote_b": "if legislation ending the federal government shutdown is signed into law",
+        "explanation": "Kalshi pays on a status-page snapshot; Polymarket pays on the signing."
+      },
+      {
+        "dimension": "resolution_source",
+        "relation": "DIFFERENT",
+        "quote_a": "as shown by the operating status on the Office of Personnel Management website",
+        "quote_b": "a consensus of credible reporting may also be used",
+        "explanation": "One named page vs. reporting consensus."
+      },
+      {
+        "dimension": "cutoff_time",
+        "relation": "DIFFERENT",
+        "quote_a": "at 10:00 AM ET on Nov 13, 2025",
+        "quote_b": "by 11:59 PM ET on November 12, 2025",
+        "explanation": "Different check times."
+      }
+    ],
+    "tier2": [
+      {
+        "topic": "oracle_dispute_governance",
+        "differs": true,
+        "severity": "high",
+        "quote_a": null,
+        "quote_b": null,
+        "summary": "Different resolvers and clocks: one news event can settle the two legs opposite ways."
+      }
+    ],
+    "injection_suspected": false
+  }
+}

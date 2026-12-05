@@ -1,0 +1,25 @@
+{
+ "key": "GET https://clob.polymarket.com/book?token_id=9920011",
+ "url": "https://clob.polymarket.com/book",
+ "params": {
+  "token_id": "9920011"
+ },
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "asks": [
+   {
+    "price": "0.50",
+    "size": "40"
+   },
+   {
+    "price": "0.51",
+    "size": "60"
+   }
+  ],
+  "bids": [],
+  "timestamp": "1796490000000",
+  "min_order_size": "5",
+  "tick_size": "0.01"
+ }
+}

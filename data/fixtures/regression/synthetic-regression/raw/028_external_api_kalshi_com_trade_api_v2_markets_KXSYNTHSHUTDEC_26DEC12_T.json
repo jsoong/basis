@@ -1,0 +1,20 @@
+{
+ "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUTDEC-26DEC12-T",
+ "url": "https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUTDEC-26DEC12-T",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "market": {
+   "ticker": "KXSYNTHSHUTDEC-26DEC12-T",
+   "event_ticker": "KXSYNTHSHUTDEC-26DEC12",
+   "title": "Government shutdown on Dec 12, 2026?",
+   "yes_sub_title": "Shutdown",
+   "rules_primary": "If the federal government is shut down, as shown by the operating status published by the Office of Management and Budget and the Office of Personnel Management at 10:00 AM ET on Dec 12, 2026, then the market resolves to Yes.",
+   "rules_secondary": "Only the operating status published at the check time is considered. Announcements that are not yet reflected in the published operating status do not count.",
+   "status": "active",
+   "close_time": "2026-12-05T23:00:00Z",
+   "expected_expiration_time": "2026-12-06T02:00:00Z"
+  }
+ }
+}

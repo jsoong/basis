@@ -1,0 +1,13 @@
+{
+ "key": "GET https://external-api.kalshi.com/trade-api/v2/events/KXSYNTHSHUTLADDER-25NOV13",
+ "url": "https://external-api.kalshi.com/trade-api/v2/events/KXSYNTHSHUTLADDER-25NOV13",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "event": {
+   "event_ticker": "KXSYNTHSHUTLADDER-25NOV13",
+   "series_ticker": "KXSYNTHSHUTLADDER"
+  }
+ }
+}

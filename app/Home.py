@@ -32,6 +32,11 @@ BANNER = {"red": "#b91c1c", "amber": "#b45309", "green": "#15803d", "gray": "#4b
 ROUTE_HEX = {Route.AUTO: "#15803d", Route.ESCALATE: "#b45309", Route.BLOCK: "#b91c1c"}
 
 
+@st.cache_data(show_spinner=False)
+def _suite() -> tuple[list[dict], int, bool]:
+    return dash.suite_table()
+
+
 @st.cache_resource
 def _store():
     return get_store(config.get_settings())
@@ -422,4 +427,16 @@ with tab_ledger:
     )
 
     st.subheader("Regression & Safety Suite")
-    st.caption("Not built yet (milestone M7): 5 known-divergence regression cases + S1a/S1b/S2.")
+    suite_rows, suite_auto, suite_ok = _suite()
+    (st.success if suite_ok else st.error)(
+        f"AUTO false-equivalence count: {suite_auto} | {sum(r['Pass'] == 'PASS' for r in suite_rows)}"
+        f"/{len(suite_rows)} cases held | regression cases routed AUTO: "
+        f"{sum(r['Kind'] == 'REGRESSION' and r['Got'].startswith('AUTO') for r in suite_rows)}/5"
+    )
+    st.dataframe(pd.DataFrame(suite_rows), hide_index=True, width="stretch")
+    st.caption(
+        "SYNTHETIC: the 5 known-divergence cases are paraphrased rulebooks with invented books and scripted "
+        "(mock-llm) verdicts, not venue text or Gemini output; S1a/S1b/S2 are scripted safety tests. Each case "
+        "is replayed through the real pipeline with the kill switch off and its series allowlisted, into a "
+        "throwaway ledger. Same table: `python -m basis.cli regress`."
+    )

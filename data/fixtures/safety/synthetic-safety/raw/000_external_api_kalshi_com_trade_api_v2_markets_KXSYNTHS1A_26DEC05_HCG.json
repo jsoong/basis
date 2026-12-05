@@ -1,0 +1,20 @@
+{
+ "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHS1A-26DEC05-HCG",
+ "url": "https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHS1A-26DEC05-HCG",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "market": {
+   "ticker": "KXSYNTHS1A-26DEC05-HCG",
+   "event_ticker": "KXSYNTHS1A-26DEC05",
+   "title": "Will the Harbor City Gulls beat the Ridgeview Owls on Dec 5, 2026?",
+   "yes_sub_title": "Harbor City Gulls",
+   "rules_primary": "If the Harbor City Gulls win the Harbor City Gulls vs Ridgeview Owls professional basketball game originally scheduled for Dec 5, 2026, then the market resolves to Yes.",
+   "rules_secondary": "If the game is postponed and not completed within two weeks of the original date, the market resolves to a fair value determined by the Exchange. Outcomes are verified using the official league box score.",
+   "status": "active",
+   "close_time": "2026-12-05T23:00:00Z",
+   "expected_expiration_time": "2026-12-06T02:00:00Z"
+  }
+ }
+}

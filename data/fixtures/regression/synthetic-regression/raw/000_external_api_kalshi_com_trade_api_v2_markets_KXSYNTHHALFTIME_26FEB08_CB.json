@@ -1,0 +1,20 @@
+{
+ "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHHALFTIME-26FEB08-CB",
+ "url": "https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHHALFTIME-26FEB08-CB",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "market": {
+   "ticker": "KXSYNTHHALFTIME-26FEB08-CB",
+   "event_ticker": "KXSYNTHHALFTIME-26FEB08",
+   "title": "Will Cardi B perform at the halftime show?",
+   "yes_sub_title": "Cardi B",
+   "rules_primary": "If Cardi B performs at the Super Bowl LX halftime show on Feb 8, 2026, then the market resolves to Yes.",
+   "rules_secondary": "Whether an appearance counts as a performance is determined by the Exchange. Outcomes are verified using the official broadcast of the halftime show.",
+   "status": "active",
+   "close_time": "2026-12-05T23:00:00Z",
+   "expected_expiration_time": "2026-12-06T02:00:00Z"
+  }
+ }
+}

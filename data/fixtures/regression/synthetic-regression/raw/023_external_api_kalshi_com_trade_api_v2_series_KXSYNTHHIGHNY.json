@@ -1,0 +1,21 @@
+{
+ "key": "GET https://external-api.kalshi.com/trade-api/v2/series/KXSYNTHHIGHNY",
+ "url": "https://external-api.kalshi.com/trade-api/v2/series/KXSYNTHHIGHNY",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "series": {
+   "ticker": "KXSYNTHHIGHNY",
+   "fee_type": "quadratic",
+   "fee_multiplier": 1,
+   "settlement_sources": [
+    {
+     "name": "National Weather Service",
+     "url": "https://www.weather.gov/wrh/climate"
+    }
+   ],
+   "contract_terms_url": "https://example.test/synthetic-terms/KXSYNTHHIGHNY.pdf"
+  }
+ }
+}

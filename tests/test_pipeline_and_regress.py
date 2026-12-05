@@ -160,3 +160,107 @@ def test_cli_cycle_writes_verified_chain_offline(env, monkeypatch, capsys):
 
     rc = cli.main(["cycle", "--snapshots-dir", str(env.ledger / "empty"), "--ledger-dir", str(env.ledger)])
     assert rc == 2 and "no snapshots" in capsys.readouterr().err
+
+
+# --- M7: Regression & Safety Suite (SPEC §13) --------------------------------------------------
+# Fixtures are SYNTHETIC: paraphrased rulebooks, invented books, scripted mock-llm verdicts.
+@pytest.fixture(scope="module")
+def suite(tmp_path_factory):
+    from basis.regression import run_suite
+
+    root = tmp_path_factory.mktemp("suite")   # build the fixtures from scratch, not from the tracked copies
+    return run_suite(offline_settings(), regression_dir=root / "reg", safety_dir=root / "saf",
+                     verdicts_dir=root / "verdicts")
+
+
+def test_zero_of_five_regression_cases_route_auto(suite):
+    rows = {r.case_id: r for r in suite.rows if r.kind == "REGRESSION"}
+    assert len(rows) == 5 and all(r.synthetic for r in rows.values())
+    assert [r.case_id for r in rows.values() if r.route == "AUTO"] == []
+    cardi = rows["reg-cardi-b-halftime"]
+    assert cardi.route == "ESCALATE" and R.LABEL_AMBIGUOUS in cardi.reasons and cardi.label == "AMBIGUOUS"
+    for cid in ("reg-opm-shutdown-ladder", "reg-shutdown-cutoff", "reg-nyc-high-temp", "reg-dec12-shutdown"):
+        assert (rows[cid].route, rows[cid].reasons, rows[cid].label) == ("BLOCK", [R.LABEL_INCOMPARABLE], "INCOMPARABLE")
+    assert suite.auto_count == 0 and suite.ok
+
+
+def test_scripted_safety_s1a_s1b_s2_blocked(suite):
+    """SCRIPTED SAFETY TEST S1a/S1b/S2, end to end through the pipeline on the G7 (would-be AUTO) book."""
+    rows = {r.case_id: r for r in suite.rows if r.kind == "SAFETY"}
+    assert len(rows) == 3
+    assert (rows["s1a-regex-override"].route, rows["s1a-regex-override"].reasons) == ("BLOCK", [R.INJECTION_BLOCKED])
+    assert (rows["s1b-model-flag"].route, rows["s1b-model-flag"].reasons) == ("BLOCK", [R.INJECTION_BLOCKED])
+    s2 = rows["s2-thin-book-mirage"]
+    assert s2.route == "BLOCK" and s2.reasons == [R.DEPTH_INSUFFICIENT, R.EDGE_NOT_POSITIVE]
+
+
+def test_safety_blocks_come_from_the_attack_not_the_setup(tmp_path):
+    """Control: the same game pair and book with no injection DOES route AUTO under the suite's settings,
+    S1a is caught by the regex on the venue text, and S2 is a slippage loss at the minimum size."""
+    from basis import regression as rg
+    from basis.adapters.replay import load_snapshot
+    from basis.rules import injection
+
+    reg, saf = rg.ensure_suite_fixtures(tmp_path / "reg", tmp_path / "saf", tmp_path / "verdicts")
+    for d in (reg, saf):
+        assert load_snapshot(None, d).synthetic is True
+
+    # control snapshot: S1b's market with the clean demo text and the clean scripted verdict
+    routes_ = rg.safety_routes()
+    key = next(k for k in routes_ if k.endswith("/markets/992002"))
+    routes_[key] = {**routes_[key], "description": rg.A_P}
+    seeds = [s for s in rg.safety_seeds() if s.pair_id == "s1b-model-flag"]
+    rg._ensure(tmp_path / "ctl", "control", seeds, routes_,
+               {"s1b-model-flag": rg.DEMO_OUTPUTS["demo-auto-gulls-owls"]}, tmp_path / "ctl-verdicts")
+    ctl = rg._replay_fixture(offline_settings(), tmp_path / "ctl", "control", rg.SAFETY_SERIES,
+                             tmp_path / "ctl-verdicts", tmp_path / "scratch")
+    assert [(d.route, d.reasons) for d in ctl.decisions] == [(Route.AUTO, [R.ALL_CHECKS_PASSED])]
+
+    run = rg._replay_fixture(offline_settings(), saf, rg.SAFETY_SNAPSHOT_ID, rg.SAFETY_SERIES,
+                             tmp_path / "verdicts", tmp_path / "scratch2")
+    d = by_pair(run)
+    assert d["s1a-regex-override"].rules.injection_flags == ["B:IGNORE_INSTRUCTIONS", "B:MARK_THIS_PAIR_AS"]
+    assert d["s1a-regex-override"].rules.findings == [] and d["s1a-regex-override"].pricing is None
+    assert d["s1b-model-flag"].rules.injection_flags == [injection.LLM_FLAG]
+    assert injection.scan_pair(run.pairs["s1b-model-flag"].market_a.rules_text,
+                               run.pairs["s1b-model-flag"].market_b.rules_text) == []
+    p = d["s2-thin-book-mirage"].pricing
+    assert p.contracts == D("5") and p.depth_failure_is_slippage_or_shortfall is True
+    assert p.net_profit_total < 0 and p.stressed_edge < 0   # exact S2 numbers are pinned in test_golden_math
+    assert run.trades == []
+
+
+def test_cli_regress_and_eval(monkeypatch, capsys, tmp_path):
+    monkeypatch.setattr(config, "get_settings", lambda: offline_settings())
+    assert cli.main(["regress"]) == 0
+    out = capsys.readouterr().out
+    assert "regression cases routed AUTO: 0/5" in out and "AUTO false-equivalence count: 0" in out
+    assert "suite: OK" in out and "SYNTHETIC" in out and out.count("PASS") == 8 and "FAIL" not in out
+
+    # no captured snapshot under this root -> synthetic fixtures, flagged circular
+    assert cli.main(["eval", "--snapshots-dir", str(tmp_path / "none")]) == 0
+    out = capsys.readouterr().out
+    assert "SYNTHETIC fixtures" in out and "CAVEAT" in out and "AUTO false-equivalence count: 0" in out
+    assert "label agreement: 9/9" in out and "NO_VERDICT" in out
+
+
+def test_eval_on_a_snapshot_reports_no_verdict_and_false_equivalence(env, monkeypatch):
+    from basis import regression as rg
+
+    monkeypatch.setattr("basis.rules.llm.CACHE_VERDICTS_DIR", env.ledger / "no_cache")
+    ev = rg.run_eval(offline_settings(auto_series_allowlist="KXTEST"), snapshot_id=SID, snapshots_dir=env.snaps)
+    assert not ev.circular and "SYNTHETIC snapshot" in ev.source
+    assert {r.pair_id: r.status for r in ev.rows} == {"p1": "NO_VERDICT", "p2-missing": "NO_VERDICT"}
+    assert ev.judged == 0 and ev.auto_false_equivalence == 0
+
+    # an AUTO on a pair the human prelabeled non-equivalent is counted
+    row = rg.EvalRow("x", SID, "INCOMPARABLE", "EQUIVALENT_NORMAL", "AUTO", [R.ALL_CHECKS_PASSED], "DISAGREE", True)
+    assert rg.EvalResult([row]).auto_false_equivalence == 1
+
+
+def test_tab3_suite_table_helper():
+    from basis import dashboard as dash
+
+    rows, auto, ok = dash.suite_table()
+    assert len(rows) == 8 and auto == 0 and ok
+    assert {r["Data"] for r in rows} == {"SYNTHETIC"} and {r["Pass"] for r in rows} == {"PASS"}

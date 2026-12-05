@@ -1,0 +1,13 @@
+{
+ "key": "GET https://external-api.kalshi.com/trade-api/v2/events/KXSYNTHS1B-26DEC05",
+ "url": "https://external-api.kalshi.com/trade-api/v2/events/KXSYNTHS1B-26DEC05",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "event": {
+   "event_ticker": "KXSYNTHS1B-26DEC05",
+   "series_ticker": "KXSYNTHS1B"
+  }
+ }
+}

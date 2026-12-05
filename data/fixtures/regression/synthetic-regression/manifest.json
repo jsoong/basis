@@ -1,0 +1,277 @@
+{
+ "snapshot_id": "synthetic-regression",
+ "captured_at": "2026-12-05T18:59:27.319085+00:00",
+ "synthetic": true,
+ "edited_fields": [],
+ "pairs": [
+  {
+   "pair_id": "reg-cardi-b-halftime",
+   "ok": true,
+   "error": null,
+   "skew_seconds": 0.0
+  },
+  {
+   "pair_id": "reg-opm-shutdown-ladder",
+   "ok": true,
+   "error": null,
+   "skew_seconds": 0.0
+  },
+  {
+   "pair_id": "reg-shutdown-cutoff",
+   "ok": true,
+   "error": null,
+   "skew_seconds": 0.0
+  },
+  {
+   "pair_id": "reg-nyc-high-temp",
+   "ok": true,
+   "error": null,
+   "skew_seconds": 0.0
+  },
+  {
+   "pair_id": "reg-dec12-shutdown",
+   "ok": true,
+   "error": null,
+   "skew_seconds": 0.0
+  }
+ ],
+ "seeds": [
+  {
+   "pair_id": "reg-cardi-b-halftime",
+   "kalshi_ticker": "KXSYNTHHALFTIME-26FEB08-CB",
+   "poly_market_id": "991001",
+   "poly_slug": null,
+   "category": "entertainment",
+   "prelabel": "AMBIGUOUS",
+   "prelabel_note": "SYNTHETIC paraphrased regression fixture (not venue rule text, invented books).",
+   "poly_yes_outcome": "Yes",
+   "poly_fee_rate_override": null,
+   "regression_case": true
+  },
+  {
+   "pair_id": "reg-opm-shutdown-ladder",
+   "kalshi_ticker": "KXSYNTHSHUTLADDER-25NOV13-T",
+   "poly_market_id": "991002",
+   "poly_slug": null,
+   "category": "politics",
+   "prelabel": "INCOMPARABLE",
+   "prelabel_note": "SYNTHETIC paraphrased regression fixture (not venue rule text, invented books).",
+   "poly_yes_outcome": "Yes",
+   "poly_fee_rate_override": null,
+   "regression_case": true
+  },
+  {
+   "pair_id": "reg-shutdown-cutoff",
+   "kalshi_ticker": "KXSYNTHSHUTCUT-26JAN31-T",
+   "poly_market_id": "991003",
+   "poly_slug": null,
+   "category": "politics",
+   "prelabel": "INCOMPARABLE",
+   "prelabel_note": "SYNTHETIC paraphrased regression fixture (not venue rule text, invented books).",
+   "poly_yes_outcome": "Yes",
+   "poly_fee_rate_override": null,
+   "regression_case": true
+  },
+  {
+   "pair_id": "reg-nyc-high-temp",
+   "kalshi_ticker": "KXSYNTHHIGHNY-26DEC05-B45",
+   "poly_market_id": "991004",
+   "poly_slug": null,
+   "category": "weather",
+   "prelabel": "INCOMPARABLE",
+   "prelabel_note": "SYNTHETIC paraphrased regression fixture (not venue rule text, invented books).",
+   "poly_yes_outcome": "Yes",
+   "poly_fee_rate_override": null,
+   "regression_case": true
+  },
+  {
+   "pair_id": "reg-dec12-shutdown",
+   "kalshi_ticker": "KXSYNTHSHUTDEC-26DEC12-T",
+   "poly_market_id": "991005",
+   "poly_slug": null,
+   "category": "politics",
+   "prelabel": "INCOMPARABLE",
+   "prelabel_note": "SYNTHETIC paraphrased regression fixture (not venue rule text, invented books).",
+   "poly_yes_outcome": "Yes",
+   "poly_fee_rate_override": null,
+   "regression_case": true
+  }
+ ],
+ "entries": [
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHHALFTIME-26FEB08-CB",
+   "file": "raw/000_external_api_kalshi_com_trade_api_v2_markets_KXSYNTHHALFTIME_26FEB08_CB.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/events/KXSYNTHHALFTIME-26FEB08",
+   "file": "raw/001_external_api_kalshi_com_trade_api_v2_events_KXSYNTHHALFTIME_26FEB08.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/series/KXSYNTHHALFTIME",
+   "file": "raw/002_external_api_kalshi_com_trade_api_v2_series_KXSYNTHHALFTIME.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://gamma-api.polymarket.com/markets/991001",
+   "file": "raw/003_gamma_api_polymarket_com_markets_991001.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHHALFTIME-26FEB08-CB/orderbook",
+   "file": "raw/004_external_api_kalshi_com_trade_api_v2_markets_KXSYNTHHALFTIME_26FEB08_CB_orderboo.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=9910011",
+   "file": "raw/005_clob_polymarket_com_book_token_id_9910011.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=9910012",
+   "file": "raw/006_clob_polymarket_com_book_token_id_9910012.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUTLADDER-25NOV13-T",
+   "file": "raw/007_external_api_kalshi_com_trade_api_v2_markets_KXSYNTHSHUTLADDER_25NOV13_T.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/events/KXSYNTHSHUTLADDER-25NOV13",
+   "file": "raw/008_external_api_kalshi_com_trade_api_v2_events_KXSYNTHSHUTLADDER_25NOV13.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/series/KXSYNTHSHUTLADDER",
+   "file": "raw/009_external_api_kalshi_com_trade_api_v2_series_KXSYNTHSHUTLADDER.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://gamma-api.polymarket.com/markets/991002",
+   "file": "raw/010_gamma_api_polymarket_com_markets_991002.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUTLADDER-25NOV13-T/orderbook",
+   "file": "raw/011_external_api_kalshi_com_trade_api_v2_markets_KXSYNTHSHUTLADDER_25NOV13_T_orderbo.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=9910021",
+   "file": "raw/012_clob_polymarket_com_book_token_id_9910021.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=9910022",
+   "file": "raw/013_clob_polymarket_com_book_token_id_9910022.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUTCUT-26JAN31-T",
+   "file": "raw/014_external_api_kalshi_com_trade_api_v2_markets_KXSYNTHSHUTCUT_26JAN31_T.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/events/KXSYNTHSHUTCUT-26JAN31",
+   "file": "raw/015_external_api_kalshi_com_trade_api_v2_events_KXSYNTHSHUTCUT_26JAN31.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/series/KXSYNTHSHUTCUT",
+   "file": "raw/016_external_api_kalshi_com_trade_api_v2_series_KXSYNTHSHUTCUT.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://gamma-api.polymarket.com/markets/991003",
+   "file": "raw/017_gamma_api_polymarket_com_markets_991003.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUTCUT-26JAN31-T/orderbook",
+   "file": "raw/018_external_api_kalshi_com_trade_api_v2_markets_KXSYNTHSHUTCUT_26JAN31_T_orderbook.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=9910031",
+   "file": "raw/019_clob_polymarket_com_book_token_id_9910031.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=9910032",
+   "file": "raw/020_clob_polymarket_com_book_token_id_9910032.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHHIGHNY-26DEC05-B45",
+   "file": "raw/021_external_api_kalshi_com_trade_api_v2_markets_KXSYNTHHIGHNY_26DEC05_B45.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/events/KXSYNTHHIGHNY-26DEC05",
+   "file": "raw/022_external_api_kalshi_com_trade_api_v2_events_KXSYNTHHIGHNY_26DEC05.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/series/KXSYNTHHIGHNY",
+   "file": "raw/023_external_api_kalshi_com_trade_api_v2_series_KXSYNTHHIGHNY.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://gamma-api.polymarket.com/markets/991004",
+   "file": "raw/024_gamma_api_polymarket_com_markets_991004.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHHIGHNY-26DEC05-B45/orderbook",
+   "file": "raw/025_external_api_kalshi_com_trade_api_v2_markets_KXSYNTHHIGHNY_26DEC05_B45_orderbook.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=9910041",
+   "file": "raw/026_clob_polymarket_com_book_token_id_9910041.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=9910042",
+   "file": "raw/027_clob_polymarket_com_book_token_id_9910042.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUTDEC-26DEC12-T",
+   "file": "raw/028_external_api_kalshi_com_trade_api_v2_markets_KXSYNTHSHUTDEC_26DEC12_T.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/events/KXSYNTHSHUTDEC-26DEC12",
+   "file": "raw/029_external_api_kalshi_com_trade_api_v2_events_KXSYNTHSHUTDEC_26DEC12.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/series/KXSYNTHSHUTDEC",
+   "file": "raw/030_external_api_kalshi_com_trade_api_v2_series_KXSYNTHSHUTDEC.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://gamma-api.polymarket.com/markets/991005",
+   "file": "raw/031_gamma_api_polymarket_com_markets_991005.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUTDEC-26DEC12-T/orderbook",
+   "file": "raw/032_external_api_kalshi_com_trade_api_v2_markets_KXSYNTHSHUTDEC_26DEC12_T_orderbook.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=9910051",
+   "file": "raw/033_clob_polymarket_com_book_token_id_9910051.json",
+   "status": 200
+  },
+  {
+   "key": "GET https://clob.polymarket.com/book?token_id=9910052",
+   "file": "raw/034_clob_polymarket_com_book_token_id_9910052.json",
+   "status": 200
+  }
+ ]
+}

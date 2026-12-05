@@ -1,0 +1,20 @@
+{
+ "key": "GET https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUTCUT-26JAN31-T",
+ "url": "https://external-api.kalshi.com/trade-api/v2/markets/KXSYNTHSHUTCUT-26JAN31-T",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "market": {
+   "ticker": "KXSYNTHSHUTCUT-26JAN31-T",
+   "event_ticker": "KXSYNTHSHUTCUT-26JAN31",
+   "title": "Government shutdown on Jan 31, 2026?",
+   "yes_sub_title": "Shutdown",
+   "rules_primary": "If the federal government is shut down, as shown on the Office of Personnel Management operating status page at 11:00 AM ET on Jan 31, 2026, then the market resolves to Yes.",
+   "rules_secondary": "Only the status shown on the operating status page at the snapshot time is considered.",
+   "status": "active",
+   "close_time": "2026-12-05T23:00:00Z",
+   "expected_expiration_time": "2026-12-06T02:00:00Z"
+  }
+ }
+}

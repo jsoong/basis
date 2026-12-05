@@ -1,0 +1,34 @@
+{
+ "key": "GET https://gamma-api.polymarket.com/markets/991002",
+ "url": "https://gamma-api.polymarket.com/markets/991002",
+ "params": {},
+ "status": 200,
+ "fetched_at": "2026-12-05T17:00:00+00:00",
+ "data": {
+  "id": "991002",
+  "conditionId": "0xsynthetic991002",
+  "slug": "synthetic-kxsynthshutladder-25nov13-t",
+  "question": "Shutdown ends by November 12?",
+  "description": "This market will resolve to \"Yes\" if legislation ending the federal government shutdown is signed into law by 11:59 PM ET on November 12, 2025. Otherwise, this market will resolve to \"No\".\n\nThe resolution source will be official information from the federal government, however a consensus of credible reporting may also be used.",
+  "resolutionSource": "",
+  "endDate": "2026-12-05T20:00:00Z",
+  "version": "v1",
+  "outcomes": "[\"Yes\", \"No\"]",
+  "clobTokenIds": "[\"9910021\", \"9910022\"]",
+  "active": true,
+  "closed": false,
+  "feesEnabled": true,
+  "feeSchedule": {
+   "rate": 0.05,
+   "exponent": 1
+  },
+  "orderMinSize": 5,
+  "orderPriceMinTickSize": 0.01,
+  "events": [
+   {
+    "id": 991002,
+    "slug": "synthetic-kxsynthshutladder-25nov13-t"
+   }
+  ]
+ }
+}

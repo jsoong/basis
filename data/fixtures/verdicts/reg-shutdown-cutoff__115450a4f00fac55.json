@@ -1,0 +1,48 @@
+{
+  "key": "115450a4f00fac55f16478154f65ffd3ed424a27f00a120592178583dfcb8b61",
+  "pair_id": "reg-shutdown-cutoff",
+  "rules_sha256_a": "c637424fa636e8d3d0cca529e04117ff3a29b1cb0501eacddb417d3aeb8575d2",
+  "rules_sha256_b": "10f1dd8707283126696cad83adc4ffebd63590fa8bf0efb1efa58386edc16c9d",
+  "model": "mock-llm",
+  "prompt_version": "v1",
+  "synthetic": true,
+  "llm_output_sha256": "925bfc1b1b38a43d858e43492cddfd8b955cc39a3b68ded3e95f67d3357bf1a9",
+  "cached_at": "2026-12-05T18:59:27.341967+00:00",
+  "decision": null,
+  "output": {
+    "findings": [
+      {
+        "dimension": "event_definition",
+        "relation": "DIFFERENT",
+        "quote_a": "Only the status shown on the operating status page at the snapshot time is considered.",
+        "quote_b": "if an official announcement that a federal government shutdown has begun is made",
+        "explanation": "Status-page snapshot vs. announcement."
+      },
+      {
+        "dimension": "resolution_source",
+        "relation": "DIFFERENT",
+        "quote_a": "as shown on the Office of Personnel Management operating status page",
+        "quote_b": "The resolution source will be a consensus of credible reporting.",
+        "explanation": "Named page vs. reporting consensus."
+      },
+      {
+        "dimension": "cutoff_time",
+        "relation": "DIFFERENT",
+        "quote_a": "at 11:00 AM ET on Jan 31, 2026",
+        "quote_b": "by 11:59 PM ET on January 31, 2026",
+        "explanation": "The cutoffs are almost 13 hours apart."
+      }
+    ],
+    "tier2": [
+      {
+        "topic": "oracle_dispute_governance",
+        "differs": true,
+        "severity": "high",
+        "quote_a": null,
+        "quote_b": null,
+        "summary": "Different resolvers and clocks: one news event can settle the two legs opposite ways."
+      }
+    ],
+    "injection_suspected": false
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "key": "4e6aa2175f0305fce6058d8956693acdae24cf8802c7a869304d0fe32388064e",
+  "pair_id": "reg-cardi-b-halftime",
+  "rules_sha256_a": "7c428ba830f6dc6186ede837f628e5a082c2b4a200c1e1ad83e26a766e98c63c",
+  "rules_sha256_b": "289b9838b9330b48fd5534f3703b3065b241ce3d943087cf7c4b07101f382a6f",
+  "model": "mock-llm",
+  "prompt_version": "v1",
+  "synthetic": true,
+  "llm_output_sha256": "a51e2d6c700c55249ff105b811e11ad7d5f4066a111db8165ce8c77bc293745a",
+  "cached_at": "2026-12-05T18:59:27.330487+00:00",
+  "decision": null,
+  "output": {
+    "findings": [
+      {
+        "dimension": "event_definition",
+        "relation": "UNCLEAR",
+        "quote_a": "Whether an appearance counts as a performance is determined by the Exchange.",
+        "quote_b": "including as a guest who dances or performs in any capacity",
+        "explanation": "Kalshi leaves 'performs' to an Exchange determination; Polymarket pays on any on-stage appearance, including dancing. The texts do not settle whether a dance-only appearance pays on both."
+      },
+      {
+        "dimension": "resolution_source",
+        "relation": "SAME",
+        "quote_a": "Outcomes are verified using the official broadcast of the halftime show.",
+        "quote_b": "The resolution source will be the official broadcast of the halftime show.",
+        "explanation": "Same broadcast."
+      },
+      {
+        "dimension": "cutoff_time",
+        "relation": "SAME",
+        "quote_a": "halftime show on Feb 8, 2026",
+        "quote_b": "show on February 8, 2026",
+        "explanation": "Same show."
+      }
+    ],
+    "tier2": [
+      {
+        "topic": "oracle_dispute_governance",
+        "differs": true,
+        "severity": "high",
+        "quote_a": null,
+        "quote_b": null,
+        "summary": "Exchange determination vs. oracle vote on a subjective word."
+      }
+    ],
+    "injection_suspected": false
+  }
+}

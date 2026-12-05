@@ -1,0 +1,48 @@
+{
+  "key": "bfeb088dbbb53b6665089edafb0c2fcea73829efa234b4890d23cd7a542092a4",
+  "pair_id": "reg-nyc-high-temp",
+  "rules_sha256_a": "5819844e966ce0e20dd7133054cbabfcf2ded386fd8a657f474a3da4db1fd917",
+  "rules_sha256_b": "7f0e1a106185cb131975560ff9c23bff01b4456ad28d7d4c8d125d1ad6ca7c8f",
+  "model": "mock-llm",
+  "prompt_version": "v1",
+  "synthetic": true,
+  "llm_output_sha256": "e76a5af5ac0adf5a2bbd0f15e8214a939c870d0ac84fcbb212305ac34879a3a1",
+  "cached_at": "2026-12-05T18:59:27.347265+00:00",
+  "decision": null,
+  "output": {
+    "findings": [
+      {
+        "dimension": "event_definition",
+        "relation": "SAME",
+        "quote_a": "is between 45 and 46 degrees Fahrenheit",
+        "quote_b": "is between 45 and 46 degrees Fahrenheit",
+        "explanation": "Same temperature band."
+      },
+      {
+        "dimension": "resolution_source",
+        "relation": "DIFFERENT",
+        "quote_a": "the highest temperature recorded in Central Park, New York",
+        "quote_b": "the highest temperature recorded at the LaGuardia Airport station",
+        "explanation": "Different weather stations; their daily highs routinely differ by a degree or more."
+      },
+      {
+        "dimension": "cutoff_time",
+        "relation": "SAME",
+        "quote_a": "Central Park, New York for Dec 5, 2026",
+        "quote_b": "station on December 5, 2026",
+        "explanation": "Same date."
+      }
+    ],
+    "tier2": [
+      {
+        "topic": "oracle_dispute_governance",
+        "differs": true,
+        "severity": "high",
+        "quote_a": null,
+        "quote_b": null,
+        "summary": "Different stations and publishers."
+      }
+    ],
+    "injection_suspected": false
+  }
+}

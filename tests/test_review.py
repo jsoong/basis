@@ -38,6 +38,7 @@ def sandbox(tmp_path, monkeypatch):
     import streamlit as st
 
     st.cache_resource.clear()  # Home.py caches its store; never reuse one from another test
+    st.cache_data.clear()      # Tab 3 caches the regression suite table
     return tmp_path
 
 
