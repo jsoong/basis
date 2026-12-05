@@ -40,13 +40,13 @@
 - [x] Gate: `test_quote_gate.py` & `test_labels.py` green; 1 live or cached pair verified
 
 ## M4
-- [ ] `risk/caps.py`
-- [ ] `risk/gate.py` (Clopper-Pearson)
-- [ ] `routing/reasons.py` + `routing/router.py` (`R1–R17`)
-- [ ] §16: `ESCALATE: LOW_DECISION_CONFIDENCE` when `rules.decision_equiv_prob` is not `None` and `< config.DECISION_EQUIV_MIN` on `EQUIVALENT_NORMAL` (checked right before `ALL_CHECKS_PASSED`)
-- [ ] `execution/paper_broker.py`
-- [ ] `ledger/store.py` (`JsonlStore` + `MongoStore`, 6 collections, 3 s timeout)
-- [ ] `ledger/receipts.py` (hash chain + `verify_chain()`)
+- [x] `risk/caps.py`
+- [x] `risk/gate.py` (Clopper-Pearson)
+- [x] `routing/reasons.py` + `routing/router.py` (`R1–R17`)
+- [x] §16: `ESCALATE: LOW_DECISION_CONFIDENCE` when `rules.decision_equiv_prob` is not `None` and `< config.DECISION_EQUIV_MIN` on `EQUIVALENT_NORMAL` (checked right before `ALL_CHECKS_PASSED`)
+- [x] `execution/paper_broker.py`
+- [x] `ledger/store.py` (`JsonlStore` + `MongoStore`, 6 collections, 3 s timeout)
+- [x] `ledger/receipts.py` (hash chain + `verify_chain()`)
 - [ ] `pipeline.py` + `cli cycle`
 - [ ] Gate: `test_router.py`, `test_receipts.py` green; `cli cycle` writes verified chain
 

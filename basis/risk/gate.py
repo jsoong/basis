@@ -38,3 +38,16 @@ def gate_state(
         stage="SCALED" if (ub < break_even and iid) else "PILOT",
         illustrative=not iid,
     )
+
+
+def gate_from_audits(audits) -> GateState:
+    """Gate state from `AuditRecord` rows of the separate `audits` collection (route == AUTO only).
+
+    The sample counts as IID_RANDOM only if every row says so; one hand-seeded row makes the whole
+    readout illustrative, which keeps the gate in PILOT.
+    """
+    rows = list(audits)
+    n = len(rows)
+    k = sum(1 for a in rows if a.false_equivalence)
+    iid = n > 0 and all(a.sampling_regime == SamplingRegime.IID_RANDOM for a in rows)
+    return gate_state(n, k, SamplingRegime.IID_RANDOM if iid else SamplingRegime.HAND_SEEDED_ILLUSTRATIVE)
