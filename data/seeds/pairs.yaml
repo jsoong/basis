@@ -1,0 +1,48 @@
+﻿pairs:
+  - pair_id: fomc_dec26_hold
+    kalshi_ticker: KXFEDDECISION-26DEC-H0
+    poly_slug: will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635
+    category: econ
+    prelabel: EQUIVALENT_NORMAL
+    prelabel_note: Dec 8-9 2026 FOMC rate hold (no change) on both venues
+    poly_yes_outcome: "Yes"
+
+  - pair_id: fomc_dec26_cut25
+    kalshi_ticker: KXFEDDECISION-26DEC-C25
+    poly_slug: will-the-fed-decrease-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808634
+    category: econ
+    prelabel: EQUIVALENT_NORMAL
+    prelabel_note: Dec 8-9 2026 FOMC 25 bps cut on both venues
+    poly_yes_outcome: "Yes"
+
+  - pair_id: nba_dec06_was_nyk
+    kalshi_ticker: KXNBAGAME-26DEC06WASNYK-NYK
+    poly_slug: nba-was-nyk-2026-12-06
+    category: sports
+    prelabel: EQUIVALENT_NORMAL
+    prelabel_note: Knicks win vs Wizards on Dec 6 2026 (both include OT, official box score)
+    poly_yes_outcome: "Knicks"
+
+  - pair_id: nba_dec06_lal_okc
+    kalshi_ticker: KXNBAGAME-26DEC06LALOKC-OKC
+    poly_slug: nba-lal-okc-2026-12-06
+    category: sports
+    prelabel: EQUIVALENT_NORMAL
+    prelabel_note: Thunder win vs Lakers on Dec 6 2026 (both include OT, official box score)
+    poly_yes_outcome: "Thunder"
+
+  - pair_id: nyc_temp_dec06_station_trap
+    kalshi_ticker: KXHIGHNY-26DEC06-B54.5
+    poly_slug: highest-temperature-in-nyc-on-december-6-2026-54-55f
+    category: weather
+    prelabel: INCOMPARABLE
+    prelabel_note: Same 54-55F NYC high temp bucket on Dec 6, but Kalshi uses Central Park NWS while Polymarket V2 uses LaGuardia Airport
+    poly_yes_outcome: "Yes"
+
+  - pair_id: nba_dec06_nyk_spread_subset
+    kalshi_ticker: KXNBAGAME-26DEC06WASNYK-NYK
+    poly_slug: nba-was-nyk-2026-12-06-spread-home-11pt5
+    category: sports
+    prelabel: SUBSET_B_IN_A
+    prelabel_note: Polymarket Knicks -11.5 (win by >=12) strictly implies Kalshi Knicks win (B subset of A)
+    poly_yes_outcome: "Knicks"
