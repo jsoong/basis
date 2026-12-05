@@ -83,6 +83,14 @@ class Settings(BaseSettings):
     mongodb_db: str = "basis"
 
     cognee_enabled: bool = False
+    cognee_service_url: str = ""  # with cognee_api_key -> Cognee Cloud via cognee.serve()
+    cognee_api_key: str = ""
+    llm_provider: str = "gemini"  # local Cognee needs BOTH the LLM and the embedding provider
+    llm_model: str = "gemini/gemini-flash-latest"
+    llm_api_key: str = ""
+    embedding_provider: str = "gemini"
+    embedding_model: str = "gemini/gemini-embedding-001"
+    embedding_api_key: str = ""
 
     rf_rate: Decimal = Decimal("0.043")
     kalshi_apy: Decimal = Decimal("0.035")

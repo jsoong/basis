@@ -57,9 +57,9 @@
 - [x] Gate (CORE CHECKPOINT): headless Streamlit smoke check passes; Beats 1 & 2 work
 
 ## M6
-- [ ] `review/queue.py` (review actions, dim-by-dim `AMBIGUOUS` resolution)
-- [ ] `review/precedents.py` local Jaccard (always on)
-- [ ] Cognee v1 adapter (`CHUNKS`, `self_improvement=False`, 15 s worker thread) — strict 20-min timebox
+- [x] `review/queue.py` (review actions, dim-by-dim `AMBIGUOUS` resolution)
+- [x] `review/precedents.py` local Jaccard (always on)
+- [x] Cognee v1 adapter (`CHUNKS`, `self_improvement=False`, 15 s worker thread) — strict 20-min timebox
 - [ ] Gate: approving escalation fills trade, writes precedent & receipt; next similar pair recalls it
 
 ## M7
