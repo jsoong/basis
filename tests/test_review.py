@@ -35,6 +35,9 @@ def sandbox(tmp_path, monkeypatch):
     monkeypatch.setattr(demo, "DEMO_DIR", tmp_path / "demo")
     monkeypatch.setattr(dash, "DEMO_DIR", tmp_path / "demo")
     monkeypatch.setattr("basis.adapters.replay.SNAPSHOTS_DIR", tmp_path / "snapshots")
+    import streamlit as st
+
+    st.cache_resource.clear()  # Home.py caches its store; never reuse one from another test
     return tmp_path
 
 
@@ -307,3 +310,37 @@ def test_cognee_error_timeout_or_absence_falls_back_to_local(tmp_path, monkeypat
     absent = prec.PrecedentMemory(store, offline_settings(cognee_enabled=True))
     assert absent.remember(P("P-9", "Owls win")) == "Local" and absent.recall("Owls win").backend == "Local"
     assert prec.PrecedentMemory(store, offline_settings()).cognee is None
+
+
+# --- Beat 3 through the real dashboard (headless) ---------------------------------------------
+def test_streamlit_review_tab_approve_then_recall(sandbox):
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+
+    home = Path(__file__).resolve().parent.parent / "app" / "Home.py"
+    at = AppTest.from_file(str(home), default_timeout=60).run()
+    at.button(key="run_cycle").click().run()
+    assert not at.exception
+    store = JsonlStore()
+    assert len(store.find("paper_trades")) == 1 and len(rq.pending(store)) == 1
+    assert any("No similar precedent recorded yet." in c.value for c in at.caption)
+
+    approve = [b for b in at.button if str(b.key).startswith("approve_")]
+    assert len(approve) == 1 and approve[0].disabled is False
+    approve[0].click().run()
+    assert not at.exception
+    assert any(s.value.startswith("APPROVED: demo-subset-gulls-margin as SUBSET_A_IN_B") for s in at.success)
+    trades = store.find("paper_trades")
+    assert len(trades) == 2 and trades[-1]["approved_by"] == "human"
+    assert len(store.find("precedents")) == 1 and rq.pending(store) == [] and verify_chain(store).ok
+    pid = store.find("precedents")[0]["precedent_id"]
+
+    at.button(key="run_cycle").click().run()            # the next similar pair recalls it
+    assert not at.exception
+    assert any(pid in m.value and "Jaccard" in m.value for m in at.markdown)
+    reject = [b for b in at.button if str(b.key).startswith("reject_")]
+    reject[0].click().run()
+    assert not at.exception and any(s.value.startswith("REJECTED:") for s in at.success)
+    assert len([t for t in store.find("paper_trades") if t["approved_by"] == "human"]) == 1
+    assert len(store.find("precedents")) == 2 and verify_chain(store).ok

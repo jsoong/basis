@@ -32,6 +32,9 @@ def sandbox(tmp_path, monkeypatch):
     monkeypatch.setattr(demo, "DEMO_DIR", tmp_path / "demo")
     monkeypatch.setattr(dash, "DEMO_DIR", tmp_path / "demo")
     monkeypatch.setattr("basis.adapters.replay.SNAPSHOTS_DIR", tmp_path / "snapshots")
+    import streamlit as st
+
+    st.cache_resource.clear()  # Home.py caches its store; never reuse one from another test
     return tmp_path
 
 

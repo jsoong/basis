@@ -185,11 +185,22 @@ def decision_badge(prob: float | None) -> str:
     return "n/a" if prob is None else f"{prob * 100:.0f}%"
 
 
+def precedent_badge(settings) -> str:
+    """Local Jaccard is always on; Cognee is claimed only when enabled AND the package is installed."""
+    if not settings.cognee_enabled:
+        return "Precedents: Local"
+    import importlib.util
+
+    if importlib.util.find_spec("cognee") is None:
+        return "Precedents: Local (COGNEE_ENABLED but cognee is not installed)"
+    return "Precedents: Cognee + Local fallback"
+
+
 def backend_badges(settings, store: Store) -> list[str]:
     gemini = f"Gemini: {settings.gemini_model}" if settings.gemini_api_key else "Gemini: no key (cached verdicts only)"
     return [
         f"Store: {store.backend}",
-        "Precedents: Cognee" if settings.cognee_enabled else "Precedents: Local",
+        precedent_badge(settings),
         gemini,
     ]
 
