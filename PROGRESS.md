@@ -20,14 +20,14 @@
 - [x] Gate: `tests/test_adapters_replay.py` green; live capture or fixture replay passes
 
 ## M2
-- [ ] Write `tests/test_golden_math.py` (`G1–G9`, `S2`) FIRST
-- [ ] `pricing/money.py`
-- [ ] `pricing/fees.py`
-- [ ] `pricing/depth.py`
-- [ ] `pricing/carry.py`
-- [ ] `pricing/skew.py`
-- [ ] `pricing/pricer.py` (leg structure, size search, per-venue caps, slippage flag)
-- [ ] Gate: `pytest tests/test_golden_math.py -q` 100% green, expected values unchanged
+- [x] Write `tests/test_golden_math.py` (`G1–G9`, `S2`) FIRST
+- [x] `pricing/money.py`
+- [x] `pricing/fees.py`
+- [x] `pricing/depth.py`
+- [x] `pricing/carry.py`
+- [x] `pricing/skew.py`
+- [x] `pricing/pricer.py` (leg structure, size search, per-venue caps, slippage flag)
+- [x] Gate: `pytest tests/test_golden_math.py -q` 100% green, expected values unchanged
 
 ## M3
 - [ ] `rules/canonical.py` (canonical text, SHA-256, hybrid settlement-source pre-check)

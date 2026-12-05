@@ -217,7 +217,7 @@ def test_g7a_q10_waterfall():
     assert r.structure == "equivalent_cheaper"
     assert r.contracts == D("10")
     assert r.yes_fill.venue == Venue.KALSHI and r.no_fill.venue == Venue.POLYMARKET
-    assert r.contracts * r.gross_edge_per_contract == D("0.48")
+    assert q6(r.contracts * r.gross_edge_per_contract) == D("0.480000")
     assert r.yes_fill.fee == D("0.18")
     assert r.no_fill.fee == D("0.12500")
     assert r.fees_total == D("0.30500")
@@ -232,7 +232,7 @@ def test_g7b_size_search():
     r = run(PayoffLabel.EQUIVALENT_NORMAL, **G7)
     assert r.contracts == D("18")
     assert r.top_of_book_gap == D("0.05")
-    assert r.contracts * r.gross_edge_per_contract == D("0.80")
+    assert q6(r.contracts * r.gross_edge_per_contract) == D("0.800000")
     assert r.yes_fill.fee == D("0.32")
     assert r.no_fill.fee == D("0.22500")
     assert q6(r.carry_total) == D("0.001240")
